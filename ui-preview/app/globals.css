@@ -1,5 +1,302 @@
 @import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
 
-body {
-  font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+@custom-variant dark (&:is(.dark *));
+
+/* =========================================================
+   设计方向：「素笺 · 蓝印」
+   纸为底，墨为字，蓝为重点，朱砂只留一处——落款的印。
+   层级交给字号 / 字重 / 留白 / 发丝界线，
+   重点色（品牌蓝）只盖在「强调、选中、主操作」上。
+   质感：纸有厚度（叠在案上），墨有浓淡，
+   印有压痕与洇开，主按钮有克制的哑光光泽。
+   ========================================================= */
+
+@theme inline {
+  /* 语义色 —— 供 shadcn 组件沿用 */
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-card: var(--sheet);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--sheet);
+  --color-popover-foreground: var(--ink);
+  --color-primary: var(--brand);
+  --color-primary-foreground: var(--sheet);
+  --color-secondary: var(--paper-sink);
+  --color-secondary-foreground: var(--ink);
+  --color-muted: var(--paper-sink);
+  --color-muted-foreground: var(--ink-faint);
+  --color-accent: var(--brand);
+  --color-accent-foreground: var(--sheet);
+  --color-destructive: var(--cinnabar-strong);
+  --color-border: var(--hairline);
+  --color-input: var(--hairline-strong);
+  --color-ring: var(--brand);
+
+  /* 素笺自定义色 */
+  --color-paper: var(--paper);
+  --color-paper-sink: var(--paper-sink);
+  --color-sheet: var(--sheet);
+  --color-desk: var(--desk);
+  --color-ink: var(--ink);
+  --color-ink-title: var(--ink-title);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+
+  /* 品牌蓝 —— 重点、强调、选中、主按钮 */
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-wash: var(--brand-wash);
+
+  /* 稿件语义色 */
+  --color-host: var(--host);
+  --color-host-wash: var(--host-wash);
+  --color-news: var(--news);
+  --color-news-wash: var(--news-wash);
+  --color-speech: var(--speech);
+  --color-speech-wash: var(--speech-wash);
+
+  /* 提醒横幅 */
+  --color-banner: var(--banner);
+  --color-banner-border: var(--banner-border);
+  --color-banner-ink: var(--banner-ink);
+
+  /* 朱砂 —— 仅留给「印」 */
+  --color-cinnabar: var(--cinnabar);
+  --color-cinnabar-strong: var(--cinnabar-strong);
+
+  /* 字体族 —— 普通 UI 统一 Noto Sans SC；品牌字单独用快乐体 */
+  --font-sans: var(--font-sans-sc), 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-brand: var(--font-brand-sc), var(--font-sans-sc), sans-serif;
+
+  /* 圆角 —— 近乎方正 */
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+
+  /* 质感阴影 —— 暖调、无死黑 */
+  --shadow-sheet: 0 1px 1px rgba(43, 34, 18, 0.05), 0 8px 20px -8px rgba(43, 34, 18, 0.14),
+    0 22px 48px -28px rgba(43, 34, 18, 0.18);
+  --shadow-raise: 0 1px 1.5px rgba(43, 34, 18, 0.08), 0 3px 6px -2px rgba(43, 34, 18, 0.08);
+  --shadow-chip: 0 1px 1px rgba(43, 34, 18, 0.05), 0 1px 2px rgba(43, 34, 18, 0.04);
+}
+
+:root {
+  color-scheme: light;
+
+  /* 外层背景 —— 极浅灰蓝，几乎感觉不到蓝 */
+  --paper: #f4f7fc;
+  --paper-sink: #e9eef7;
+  --desk: #eaeff7;
+
+  /* 对话流内部稿纸 —— 接近纸白，轻微暖调不刺眼 */
+  --sheet: #fdfcfb;
+
+  /* 墨 —— 冷黑，分浓淡三档 */
+  --ink-title: #111827;
+  --ink: #1e2533;
+  --ink-soft: #4a5568;
+  --ink-faint: #8898b0;
+
+  /* 界线 —— 冷调发丝（稍深，与更浅背景保持可见度） */
+  --hairline: #cdd7e8;
+  --hairline-strong: #b8c8dc;
+
+  /* 品牌蓝 */
+  --brand: #1352a2;
+  --brand-strong: #0e3d7a;
+  --brand-soft: #3e78c2;
+  --brand-wash: #ddeaf9;
+  --brand-gradient: linear-gradient(120deg, #0e3d7a 0%, #1352a2 45%, #3e78c2 100%);
+
+  /* 稿件语义色 */
+  --host: #1352a2;
+  --host-wash: #eef3fa;
+  --news: #2f8f7f;
+  --news-wash: #eaf4f1;
+  --speech: #c76a3a;
+  --speech-wash: #fbefe5;
+
+  /* 提醒横幅 */
+  --banner: #fff4e0;
+  --banner-border: #f0b870;
+  --banner-ink: #7a5620;
+
+  /* 朱砂 —— 仅印章 */
+  --cinnabar: #a8362a;
+  --cinnabar-strong: #8f2c22;
+
+  --radius: 3px;
+
+  --chart-1: var(--brand);
+  --chart-2: var(--news);
+  --chart-3: var(--speech);
+  --chart-4: var(--ink-soft);
+  --chart-5: var(--hairline-strong);
+
+  --sidebar: var(--desk);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--brand);
+  --sidebar-primary-foreground: var(--sheet);
+  --sidebar-accent: var(--paper-sink);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--hairline);
+  --sidebar-ring: var(--brand);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+@layer utilities {
+  /* 中西混排：西文数字与日期 */
+  .num {
+    font-family: var(--font-sans);
+    font-feature-settings: 'tnum' 1;
+    letter-spacing: 0.02em;
+    margin-inline: 0.12em;
+  }
+
+  /* 品牌字：站酷快乐体，笔画填充品牌渐变 */
+  .brand-wordmark {
+    font-family: var(--font-brand);
+    letter-spacing: 0.1em;
+    background-image: var(--brand-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* 主按钮：品牌渐变 + 顶部一线高光（哑光光泽，非塑料） */
+  .brand-btn {
+    background-image: var(--brand-gradient);
+    color: var(--sheet);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      inset 0 -1px 0 rgba(6, 26, 54, 0.28), 0 1px 2px rgba(14, 45, 90, 0.26),
+      0 8px 18px -9px rgba(14, 45, 90, 0.5);
+    transition: filter 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+  }
+  .brand-btn:hover {
+    filter: brightness(1.05);
+  }
+  .brand-btn:active {
+    filter: brightness(0.96);
+    transform: translateY(1px);
+    box-shadow: inset 0 1px 3px rgba(6, 26, 54, 0.28),
+      0 0px 1px rgba(14, 45, 90, 0.15);
+    transition: filter 0.06s ease, box-shadow 0.06s ease, transform 0.06s ease;
+  }
+
+  /* 印 —— 全屏唯一的朱砂：白文小印，压痕 + 洇开 + 不匀 */
+  .seal {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #f7ede2;
+    font-family: var(--font-sans);
+    background-image: radial-gradient(
+        135% 120% at 74% 80%,
+        rgba(74, 18, 13, 0.42),
+        transparent 58%
+      ),
+      radial-gradient(120% 120% at 24% 18%, rgba(255, 226, 214, 0.28), transparent 55%),
+      linear-gradient(0deg, var(--cinnabar), var(--cinnabar));
+    box-shadow: 0 0 0 1px rgba(168, 54, 42, 0.55),
+      0 0 5px rgba(168, 54, 42, 0.38), inset 0 0 6px rgba(90, 20, 14, 0.45);
+    transform: rotate(-4deg);
+  }
+
+  /* 纵向界栏 —— 稿纸左侧的一道浅界（蓝，不再朱砂） */
+  .rule-margin {
+    background-image: linear-gradient(
+      to right,
+      transparent 0,
+      transparent calc(2.75rem - 1px),
+      color-mix(in srgb, var(--brand) 30%, transparent) calc(2.75rem - 1px),
+      color-mix(in srgb, var(--brand) 30%, transparent) 2.75rem,
+      transparent 2.75rem
+    );
+  }
+
+  /* 稿纸两侧阴影：模拟纸张浮在桌面上，上下无阴影 */
+  .sheet-shadow {
+    box-shadow:
+      -8px 0 18px -4px rgba(30, 50, 100, 0.10),
+       8px 0 18px -4px rgba(30, 50, 100, 0.10);
+  }
+
+  /* 极轻纸纹，让留白不发死（冷调） */
+  .paper-grain {
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--ink) 3.5%, transparent) 0.5px,
+      transparent 0.6px
+    );
+    background-size: 4px 4px;
+  }
+
+  /* 案面细纹（侧栏），冷调竖纹 */
+  .desk-grain {
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgba(30, 50, 90, 0.025) 0,
+      rgba(30, 50, 90, 0.025) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  }
+}
+
+/* 流式光标闪烁动画（用于生成中状态） */
+@keyframes blink-cursor {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--hairline-strong) 80%, transparent); border-radius: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* =========================================================
+   登录页专用样式
+   ========================================================= */
+
+/* 天空渐变背景 */
+.login-page {
+  background:
+    radial-gradient(circle at 24% 14%, rgba(255, 255, 255, 0.86), transparent 27%),
+    linear-gradient(180deg, #cfe7ff 0%, #eaf4ff 57%, #f8fbff 100%);
+}
+
+/* 云朵漂浮动画 */
+@keyframes cloud-float {
+  from { transform: translate3d(-30vw, 0, 0); }
+  to   { transform: translate3d(115vw, 0, 0); }
+}
+
+.cloud-float {
+  animation-name: cloud-float;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  /* duration 和 delay 通过 inline style 注入 */
+}
+
+/* 尊重用户减少动画偏好 */
+@media (prefers-reduced-motion: reduce) {
+  .cloud-float {
+    animation: none !important;
+  }
 }

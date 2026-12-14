@@ -1,0 +1,819 @@
+/* GovWriter — approved login artwork reproduced as responsive HTML.
+   Layout/typography below is scoped to these three public pages only. */
+.public-entry-page {
+  color-scheme: light;
+  --font-ui: "GovWriter Noto Sans SC", "Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --navy: #13365e;
+  --stretch: clamp(0px, calc(100dvh - 650px), 436px);
+  --ui-size: calc(14px + var(--stretch) * .00688);
+  --label-line: calc(20px + var(--stretch) * .00917);
+  --control-h: calc(44px + var(--stretch) * .03211);
+  --button-size: calc(16px + var(--stretch) * .00917);
+  --brand-w: calc(270px + var(--stretch) * .20642);
+  --card-h: calc(514px + var(--stretch) * .67431);
+  --card-pad-x: clamp(28px, 3.25vw, 50px);}
+* { box-sizing: border-box; }
+
+
+button, input, a { -webkit-tap-highlight-color: transparent; }
+button, input { font: inherit; }
+button, a { touch-action: manipulation; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+button:focus-visible, a:focus-visible { outline:2px solid transparent; outline-offset: 4px;}
+[hidden] { display: none !important; }
+button, a, input { transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.page { position: relative; min-height: 100svh; isolation: isolate; overflow: clip; }
+.scenery { position: absolute; inset: 0; z-index: -2; background-size: cover; background-position: left center; background-repeat: no-repeat; pointer-events: none;}
+.eyebrow { position: absolute; z-index: 1; top: clamp(24px, 4.1vh, 48px); left: clamp(28px, 2.9vw, 60px); margin: 0; display: flex; gap: 15px; align-items: center; font-size: clamp(13px, 1.23vw, 18px); font-weight: 500; letter-spacing: .065em; line-height: 1.5;}
+.eyebrow::before { content: ""; display: block; width: clamp(27px, 2.5vw, 36px); height: 1px;}
+.auth-stage { min-height: 100svh; padding: 64px 6.65vw 96px 4vw; display: flex; justify-content: flex-end; align-items: center; }
+.hero-art { position: absolute; left: 11.5vw; top: 23.2vh; width: min(28vw, calc(260px + var(--stretch) * .299), 440px); height: auto; user-select: none; pointer-events: none; }
+[data-page="available"] .hero-art { left: 12vw; top: 25.2vh; width: min(27vw, calc(249px + var(--stretch) * .2615), 424px); }
+.auth-card { width: clamp(432px, 41.1vw, 630px); height: var(--card-h); flex: 0 0 auto; padding: calc(24px + var(--stretch) * .15138) var(--card-pad-x) calc(28px + var(--stretch) * .05505); border:1px solid transparent; border-radius: clamp(18px, 1.6vw, 25px); display: flex; flex-direction: column;}
+.brand { display: block; width: var(--brand-w); max-width: 92%; height: auto; margin-inline: auto; flex-shrink: 0; mix-blend-mode: multiply; user-select: none; }
+.auth-form { margin-top: calc(22px + var(--stretch) * .07339); display: flex; flex-direction: column; }
+.label { display: block; font-weight: 700; font-size: var(--ui-size); line-height: var(--label-line);}
+.email-control { position: relative; margin-top: calc(7px + var(--stretch) * .00688); }
+.mail-icon { position: absolute; left: 18px; top: 50%; width: calc(20px + var(--stretch) * .00917); height: calc(20px + var(--stretch) * .00917); transform: translateY(-50%); pointer-events: none;}
+.email-input { width: 100%; height: var(--control-h); border:1.3px solid transparent; border-radius: 11px; padding: 0 14px 0 60px; font-size: var(--ui-size); outline: none; min-width: 0;}
+.email-input::placeholder { opacity: 1;}
+
+.send-wrap { display: flex; justify-content: center; margin-top: calc(12px + var(--stretch) * .01376); }
+.primary-button { border:1px solid transparent; border-radius: 11px; font-size: var(--button-size); font-weight: 500;}
+
+.send-button { width: calc(174px + var(--stretch) * .07798); height: calc(42px + var(--stretch) * .0367); font-weight: 700; white-space: nowrap; }
+.send-button:disabled { opacity: .8; }
+.otp-field { border: 0; padding: 0; margin: calc(20px + var(--stretch) * .02064) 0 0; min-width: 0; }
+.otp-field legend { padding: 0; }
+.otp-grid { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: clamp(7px,.78vw,12px); margin-top: calc(8px + var(--stretch) * .00459); }
+.otp-input { display: block; width: 100%; min-width: 0; height: calc(46px + var(--stretch) * .04128); border:1.3px solid transparent; border-radius: 12px; outline: none; text-align: center; padding: 0; font-size: calc(22px + var(--stretch) * .01376); font-weight: 500; font-variant-numeric: tabular-nums;}
+
+.enter-button { display: block; width: 100%; height: var(--control-h); margin-top: calc(16px + var(--stretch) * .00917);}
+
+.text-button { display: block; align-self: center; border: 0; padding: 0; min-height: 24px; font-size: var(--button-size); font-weight: 700; line-height: 1.5;}
+
+.apply-button { margin-top: calc(18px + var(--stretch) * .02752); }
+.agreement { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: auto; padding-top: 22px; font-size: calc(10px + var(--stretch) * .00688); line-height: 1.65; white-space: nowrap;}
+.agreement::before, .agreement::after { content:""; height:1px; min-width:18px; flex:1 1 32px;}
+.agreement-copy { flex:0 1 auto; text-align:center; }
+.agreement a { font-weight:700; text-decoration:none;}
+.agreement a:hover { text-decoration:underline; text-underline-offset:3px;}
+.agreement .join { margin-inline:9px;}
+[data-page="available"] .auth-stage { padding-right:6.1vw; }
+[data-page="available"] .auth-card { width:clamp(440px,42.1vw,640px); }
+.success-mark { display:block; width:calc(88px + var(--stretch) * .13991); height:auto; margin:calc(22px + var(--stretch) * .05505) auto 0; mix-blend-mode:multiply; flex-shrink:0; }
+.success-title { margin:calc(14px + var(--stretch) * .02294) 0 0; text-align:center; font-size:calc(18px + var(--stretch) * .01376); line-height:1.4; font-weight:700;}
+.account-control { display:flex; align-items:center; gap:20px; height:calc(46px + var(--stretch) * .04587); margin-top:calc(19px + var(--stretch) * .02064); border:1.3px solid transparent; border-radius:9px; padding:0 22px; flex-shrink:0;}
+.account-control svg { width:24px; height:24px; flex-shrink:0;}
+.account-email { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:calc(16px + var(--stretch) * .00917); font-weight:700;}
+.available-enter { height:calc(46px + var(--stretch) * .04587); margin-top:calc(16px + var(--stretch) * .02294); font-size:calc(18px + var(--stretch) * .01376); flex-shrink:0; font-weight:400;}
+.switch-button { margin-top:calc(18px + var(--stretch) * .02752); }
+[data-page="unavailable"] .auth-stage { padding-right:6.2vw; }
+[data-page="unavailable"] .auth-card { width:clamp(456px,42.7vw,644px); height:calc(450px + var(--stretch) * .562); padding-top:calc(62px + var(--stretch) * .19266); }
+[data-page="unavailable"] .brand { width:calc(282px + var(--stretch) * .20183); }
+.unavailable-title { margin:calc(40px + var(--stretch) * .09404) 0 0; font-size:calc(28px + var(--stretch) * .02752); font-weight:500; line-height:1.35; text-align:center; letter-spacing:.025em;}
+.unavailable-copy { margin:calc(24px + var(--stretch) * .02523) -2px 0; font-size:calc(16px + var(--stretch) * .01147); font-weight:400; line-height:1.78; text-align:center;}
+.page-footer { position:absolute; inset:auto 4vw calc(22px + var(--stretch) * .06537); display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:36px; }
+.warm-note { margin:0; max-width:650px; font-size:calc(11px + var(--stretch) * .00459); line-height:1.7; font-weight:400;}
+.filings { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:7px 20px; font-size:calc(11px + var(--stretch) * .00459); line-height:1.7; text-align:right;}
+.filings a { text-decoration:none; white-space:nowrap;}
+
+.filings span { white-space:nowrap;}
+[data-page="unavailable"] .filings { grid-column:2; }
+
+@media (min-width:1800px) { .auth-stage { padding-right:max(6.65vw,calc((100vw - 1710px)/2)); } [data-page="available"] .auth-stage,[data-page="unavailable"] .auth-stage { padding-right:max(6.1vw,calc((100vw - 1710px)/2)); } }
+@media (max-height:800px) and (min-width:941px) {
+  .auth-stage { padding-top:46px; padding-bottom:76px; }
+  .eyebrow { top:22px;}
+  .page-footer { bottom:17px; }
+  .auth-card { border-radius:19px;}
+  .agreement { padding-top:20px;}
+}
+@media (max-width:1180px) and (min-width:941px) {
+  .auth-stage,[data-page="available"] .auth-stage,[data-page="unavailable"] .auth-stage { padding-right:4vw; }
+  .auth-card,[data-page="available"] .auth-card,[data-page="unavailable"] .auth-card { width:45.5vw; }
+  .hero-art,[data-page="available"] .hero-art { left:6vw; max-width:34vw; }
+  .page-footer { gap:24px; grid-template-columns:1fr 43%; }
+  .filings { gap:3px 12px;}
+  .agreement { gap:8px; font-size:11px;}
+}
+/* Narrow windows reflow the actual controls; nothing is scaled as a page image. */
+@media (max-width:940px) {
+  .public-entry-page { --stretch:0px; --card-pad-x:28px; --brand-w:292px; --ui-size:15px; --control-h:48px; --button-size:17px; --card-h:550px;}
+  .auth-stage,[data-page="available"] .auth-stage,[data-page="unavailable"] .auth-stage { padding:240px 24px 130px; min-height:100svh; justify-content:center; }
+  .eyebrow { top:24px; left:24px; font-size:13px;}
+  .hero-art,[data-page="available"] .hero-art { left:50%; top:86px; transform:translateX(-50%); width:270px; max-width:calc(100% - 76px); }
+  .auth-card,[data-page="available"] .auth-card { width:min(100%,520px); height:550px; padding:32px 32px 28px; border-radius:21px; }
+  .brand { width:292px; }
+  .scenery { background-position:22% center;}
+  .agreement { font-size:11px; gap:10px;}
+  .otp-input { height:50px;}
+  .page-footer { position:relative; inset:auto; margin:-104px 24px 25px; grid-template-columns:1fr; gap:15px; }
+  .warm-note { max-width:660px; margin-inline:auto; font-size:11px;}
+  .filings { justify-content:center; text-align:center; gap:4px 16px; font-size:11px;}
+  [data-page="unavailable"] .auth-stage { padding:112px 24px 100px; }
+  [data-page="unavailable"] .auth-card { width:min(100%,540px); height:480px; padding-top:70px; }
+  [data-page="unavailable"] .page-footer { margin-top:-70px; }
+  [data-page="unavailable"] .filings { grid-column:1; }
+  .success-mark { width:104px; margin-top:27px; }
+  .success-title { margin-top:16px;}
+  .account-control { height:50px; margin-top:22px;}
+  .available-enter { height:50px; margin-top:18px;}
+}
+@media (max-width:520px) {
+  .public-entry-page { --ui-size:14px; --button-size:16px; --control-h:46px;}
+  .auth-stage,[data-page="available"] .auth-stage { padding:222px 16px 157px; }
+  .auth-card,[data-page="available"] .auth-card { width:100%; height:536px; padding:30px 24px 26px; }
+  .brand { width:min(278px,94%); }
+  .eyebrow { left:20px; font-size:12px; gap:10px;}
+  .hero-art,[data-page="available"] .hero-art { top:83px; width:235px; }
+  .email-input { padding-left:44px; font-size:12px;}
+  .mail-icon { left:14px; width:18px; height:18px;}
+  .otp-grid { gap:8px; }
+  .otp-input { height:45px; border-radius:9px;}
+  .send-button { width:174px; height:43px; }
+  .agreement { gap:8px; white-space:normal; font-size:10px;}
+  .agreement::before,.agreement::after { flex-basis:12px; min-width:12px;}
+  .agreement .join { margin-inline:5px;}
+  .page-footer { margin:-127px 20px 22px; gap:14px; }
+  .account-control { gap:12px; padding-inline:14px;}
+  .account-email { font-size:14px;}
+  [data-page="unavailable"] .auth-stage { padding:102px 16px 100px; }
+  [data-page="unavailable"] .auth-card { height:auto; min-height:440px; padding:66px 28px 82px; }
+  [data-page="unavailable"] .brand { width:min(282px,100%); }
+  .unavailable-title { font-size:26px; margin-top:42px; white-space:nowrap;}
+  .unavailable-copy { font-size:15px; line-height:1.85; margin-top:24px;}
+}
+@media (max-width:370px) { .auth-card,[data-page="available"] .auth-card { padding-inline:20px; } .unavailable-title { font-size:23px;} .account-email { font-size:13px;} }
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none !important; scroll-behavior:auto !important; } }
+
+/* --------------------------------------------------------------------------
+   2026-09-11 owner visual delta — working candidate only, not runtime truth.
+   Scope: three public entry states. Business routes/interactions remain intact.
+   -------------------------------------------------------------------------- */
+
+/* v2 lettering is one raster crop from the owner's handwriting JPEG.
+   Its two lines and underline are inseparable original pixels. */
+/* The card is deliberately narrower and a touch taller on ordinary desktop widths.
+   Desktop width is fixed: resizing the browser does not continuously stretch the card. */
+@media (min-width:941px) {
+  .auth-card {
+    width:476px;
+    height:calc(540px + var(--stretch) * .708);}
+  [data-page="available"] .auth-card { width:488px; }
+  [data-page="unavailable"] .auth-card {
+    width:495px;
+    height:calc(473px + var(--stretch) * .590);
+  }
+}
+
+/* Shorter separators around the legal agreement. */
+.agreement::before,
+.agreement::after {
+  flex:0 0 24px;
+  min-width:24px;
+  max-width:24px;}
+
+.auth-card {
+  position:relative;
+  overflow:hidden;
+  border:1px solid transparent;
+  outline:1px solid transparent;
+  outline-offset:-2px;
+  -webkit-backdrop-filter: blur(15px) saturate(116%);
+  backdrop-filter: blur(15px) saturate(116%);}
+.auth-card::before {
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:0 0 auto 0;
+  height:42%;
+  border-radius:inherit;
+  pointer-events:none;}
+.auth-card::after {
+  content:"";
+  position:absolute;
+  z-index:0;
+  width:58%;
+  aspect-ratio:1.9 / 1;
+  right:-18%;
+  top:-7%;
+  border-radius:50%;
+  pointer-events:none;}
+.auth-card > * { position:relative; z-index:1;}
+
+/* One shared safety note on all three public states. */
+.warm-note { max-width:760px;}
+[data-page="unavailable"] .filings { grid-column:auto; }
+
+/* 2026-09-11 owner delta v2: frozen three-state visual adjustments only.
+   The existing card-height formulas, routes, copy and adapters are retained. */
+.hero-art {
+  display:block;
+  height:auto;
+  object-fit:contain;
+}
+
+/* Individual element sizing; no transform scaling of the card or its contents. */
+.auth-card {
+  --ui-size:calc(12.6px + var(--stretch) * .006192);
+  --label-line:calc(18px + var(--stretch) * .008253);
+  --control-h:calc(39.6px + var(--stretch) * .028899);
+  --button-size:calc(14.4px + var(--stretch) * .008253);
+  --brand-w:calc(229.5px + var(--stretch) * .175457);
+  padding:calc(30px + var(--stretch) * .15) 52px calc(32px + var(--stretch) * .06);
+  font-size:var(--ui-size);
+  outline:1px solid transparent;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;}
+
+.brand { width:var(--brand-w); }
+.auth-form { margin-top:calc(32px + var(--stretch) * .07339); }
+.mail-icon {
+  left:16px;
+  width:calc(18px + var(--stretch) * .008253);
+  height:calc(18px + var(--stretch) * .008253);}
+.email-input { padding:0 12px 0 48px; border-radius:10px;}
+
+.send-wrap { margin-top:calc(15px + var(--stretch) * .01376); }
+.primary-button {
+  border-radius:10px;}
+
+.send-button { width:calc(156.6px + var(--stretch) * .070182); height:calc(37.8px + var(--stretch) * .03303); }
+.otp-field { margin-top:calc(25px + var(--stretch) * .02064); }
+.otp-grid { gap:10px; }
+.otp-input {
+  height:calc(41.4px + var(--stretch) * .037152);
+  border-radius:10px;
+  font-size:calc(19.8px + var(--stretch) * .012384);}
+.enter-button { margin-top:calc(19px + var(--stretch) * .00917);}
+
+.apply-button,.switch-button { margin-top:calc(23px + var(--stretch) * .02752); }
+.text-button { min-height:22px;}
+
+.agreement { gap:10px; font-size:max(10px,calc(9px + var(--stretch) * .006192)); padding-top:22px;}
+.agreement::before,.agreement::after { flex:0 0 18px; min-width:18px; max-width:18px;}
+.agreement .join { margin-inline:6px;}
+.success-mark { width:calc(79.2px + var(--stretch) * .125919); margin-top:calc(30px + var(--stretch) * .05505); }
+.success-title { margin-top:calc(18px + var(--stretch) * .02294); font-size:calc(16.2px + var(--stretch) * .012384);}
+.account-control {
+  gap:18px;
+  height:calc(41.4px + var(--stretch) * .041283);
+  margin-top:calc(25px + var(--stretch) * .02064);
+  padding-inline:20px;
+  border-radius:9px;}
+.account-control svg { width:21.6px; height:21.6px;}
+.account-email { font-size:calc(14.4px + var(--stretch) * .008253);}
+.available-enter {
+  height:calc(41.4px + var(--stretch) * .041283);
+  margin-top:calc(20px + var(--stretch) * .02294);
+  font-size:calc(16.2px + var(--stretch) * .012384);}
+[data-page="unavailable"] .auth-card { padding-top:calc(68px + var(--stretch) * .19266); }
+[data-page="unavailable"] .brand { width:calc(239.7px + var(--stretch) * .1715555); }
+.unavailable-title { font-size:calc(25.2px + var(--stretch) * .024768); margin-top:calc(44px + var(--stretch) * .09404);}
+.unavailable-copy { font-size:calc(14.4px + var(--stretch) * .010323); margin:calc(27px + var(--stretch) * .02523) 0 0; line-height:1.85;}
+
+@media (min-width:941px) {
+  .auth-card { width:452px;}
+  [data-page="available"] .auth-card { width:460px; }
+  [data-page="unavailable"] .auth-card { width:464px; }
+}
+@media (max-width:940px) {
+  .auth-card,[data-page="available"] .auth-card {
+    --ui-size:13.5px;
+    --control-h:43.2px;
+    --button-size:15.3px;
+    --brand-w:248.2px;
+    width:min(100%,452px);
+    padding:38px 38px 32px;
+  }
+  [data-page="available"] .auth-card { width:min(100%,460px); }
+  [data-page="unavailable"] .auth-stage { padding-top:240px; }
+  [data-page="unavailable"] .auth-card { width:min(100%,464px); padding:76px 38px 32px; }
+  .success-mark { width:93.6px; margin-top:32px; }
+  .otp-input { height:45px;}
+  .account-control,.available-enter { height:45px;}
+  .agreement { font-size:10px; gap:8px;}
+}
+@media (max-width:520px) {
+  .auth-card,[data-page="available"] .auth-card {
+    --ui-size:12.6px;
+    --control-h:41.4px;
+    --button-size:14.4px;
+    --brand-w:236.3px;
+    padding:36px 26px 30px;
+  }
+  .brand { max-width:94%; }
+  .email-input { padding-left:40px; font-size:10.8px;}
+  .mail-icon { left:13px; width:16.2px; height:16.2px;}
+  .otp-grid { gap:7px; }
+  .otp-input { height:40.5px; border-radius:8px;}
+  .send-button { width:156.6px; height:38.7px; }
+  .agreement { gap:6px;}
+  .agreement::before,.agreement::after { flex:0 0 12px; min-width:12px; max-width:12px;}
+  .account-control { gap:11px; padding-inline:13px;}
+  .account-email { font-size:12.6px;}
+  [data-page="unavailable"] .auth-stage { padding-top:222px; }
+  [data-page="unavailable"] .auth-card { padding:72px 28px 82px; }
+  [data-page="unavailable"] .brand { width:min(239.7px,100%); }
+  .unavailable-title { font-size:23.4px; margin-top:44px;}
+  .unavailable-copy { font-size:13.5px; margin-top:27px;}
+}
+@media (max-width:370px) {
+  .auth-card,[data-page="available"] .auth-card { padding-inline:20px; }
+  .unavailable-title { font-size:20.7px;}
+  .account-email { font-size:11.7px;}
+}
+
+/* Owner delta v3: fixed card geometry based on the 1440 x 900 reference.
+   Resizing never changes card height, logo size, control height, type or gaps. */
+.public-entry-page {
+  --v3-card-width:370px;
+  --v3-card-right:6.65vw;
+  --v3-card-top:30px;
+  --v3-filing-height:20.625px;
+  --v3-card-height:759.375px;}
+.page { min-height:max(900px,100svh); }
+.auth-stage,
+[data-page="available"] .auth-stage,
+[data-page="unavailable"] .auth-stage {
+  min-height:max(900px,100svh);
+  padding:var(--v3-card-top) var(--v3-card-right) 110.625px 4vw;
+  align-items:flex-start;
+}
+.auth-card,
+[data-page="available"] .auth-card,
+[data-page="unavailable"] .auth-card {
+  width:var(--v3-card-width);
+  height:var(--v3-card-height);
+  min-height:0;
+  padding:0;
+  --stretch:250px;
+  --ui-size:14.148px;
+  --label-line:20.06325px;
+  --control-h:46.82475px;
+  --button-size:16.46325px;
+  --brand-w:273.36425px;
+}
+.auth-cluster {
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:270px;
+  display:flex;
+  flex-direction:column;
+  transform:translate(-50%,-50%);
+}
+/* Preserve each state's v2 logo width, even where it exceeds 270px. */
+.auth-cluster .brand { max-width:none; align-self:center; margin-inline:0; }
+.auth-cluster > * { flex-shrink:0; }
+.agreement {
+  position:absolute;
+  left:16px;
+  right:16px;
+  bottom:79px;
+  margin-top:0;}
+.page-footer {
+  position:absolute;
+  inset:0;
+  display:block;
+  margin:0;
+  pointer-events:none;
+}
+.warm-note {
+  position:absolute;
+  left:4vw;
+  top:calc(var(--v3-card-top) + var(--v3-card-height));
+  bottom:auto;
+  transform:translateY(calc(-100% + 2.625px));
+  width:760px;
+  max-width:calc(100% - var(--v3-card-right) - var(--v3-card-width) - 6vw);
+  margin:0;
+  pointer-events:auto;}
+.filings {
+  position:absolute;
+  right:var(--v3-card-right);
+  top:calc(var(--v3-card-top) + var(--v3-card-height) + 70px);
+  bottom:auto;
+  width:var(--v3-card-width);
+  height:var(--v3-filing-height);
+  flex-wrap:nowrap;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  pointer-events:auto;}
+@media (min-width:941px) {
+  [data-page="available"] .hero-art {
+    left:11.5vw;
+    top:23.2vh;
+    width:min(28vw,calc(260px + var(--stretch) * .299),440px);
+  }
+}
+@media (min-width:1800px) {
+  .public-entry-page { --v3-card-right:max(6.65vw,calc((100vw - 1710px)/2));}
+}
+@media (min-width:941px) and (max-width:1180px) {
+  [data-page="available"] .hero-art { left:6vw; max-width:34vw; }
+}
+/* Narrow windows retain the stacked layout with the same fixed-size card. */
+@media (max-width:940px) {
+  .page { min-width:402px; --v3-card-top:240px; }
+  .auth-stage,
+  [data-page="available"] .auth-stage,
+  [data-page="unavailable"] .auth-stage {
+    padding:var(--v3-card-top) 16px 260px;
+    justify-content:center;
+  }
+  .page-footer { position:absolute; inset:0; margin:0; }
+  [data-page="unavailable"] .page-footer { margin:0; }
+  .warm-note { top:calc(var(--v3-card-top) + var(--v3-card-height) + 30px); left:24px; width:calc(100% - 48px); max-width:none; transform:none;}
+  .filings { top:calc(var(--v3-card-top) + var(--v3-card-height) + 180px); left:50%; right:auto; transform:translateX(-50%);}
+}
+@media (max-width:520px) {
+  .page { --v3-card-top:222px; }
+  .auth-stage,
+  [data-page="available"] .auth-stage,
+  [data-page="unavailable"] .auth-stage { padding-top:var(--v3-card-top); }
+}
+
+/* Fixed v2 typography, heights and inter-element spacing at the reference size. */
+[data-page="login"] .brand { font-size:14.148px; line-height:normal; margin-top:0px; margin-bottom:0px; gap:normal; padding:0px; height:70.03125px; width:273.359375px; }
+[data-page="login"] .auth-form { font-size:14.148px; line-height:normal; margin-top:50.3475px; margin-bottom:0px; gap:normal; padding:0px; height:auto; }
+[data-page="login"] .label { font-size:14.148px; line-height:20.0632px; margin-top:0px; margin-bottom:0px; gap:normal; padding:0px; height:20.0625px; }
+[data-page="login"] .email-control { font-size:14.148px; line-height:normal; margin-top:8.72px; margin-bottom:0px; gap:normal; padding:0px; height:auto; }
+[data-page="login"] .email-input { font-size:14.148px; line-height:normal; margin-top:0px; margin-bottom:0px; gap:normal; padding:0px 12px 0px 48px; height:46.8125px; }
+[data-page="login"] .mail-icon { font-size:14.148px; line-height:normal; margin-top:0px; margin-bottom:0px; gap:normal; padding:0px; height:20.0625px; width:20.0625px; }
+[data-page="login"] .send-wrap { font-size:14.148px; line-height:normal; margin-top:18.44px; margin-bottom:0px; gap:normal; padding:0px; height:auto; }
+[data-page="login"] .send-button { font-size:16.4632px; line-height:normal; margin-top:0px; margin-bottom:0px; gap:normal; padding:1px 6px; height:46.046875px; width:174.140625px; }
+[data-page="login"] .otp-field { font-size:14.148px; line-height:normal; margin-top:30.16px; margin-bottom:0px; gap:normal; padding:0px; height:auto; }
+[data-page="login"] .otp-grid { font-size:14.148px; line-height:normal; margin-top:9.1475px; margin-bottom:0px; gap:10px; padding:0px; height:auto; }
+[data-page="login"] .otp-input { font-size:22.896px; line-height:normal; margin-top:0px; margin-bottom:0px; gap:normal; padding:0px; height:50.6875px; }
+[data-page="login"] .enter-button { font-size:16.4632px; line-height:normal; margin-top:21.2925px; margin-bottom:0px; gap:normal; padding:1px 6px; height:46.8125px; }
+[data-page="login"] .apply-button { font-size:16.4632px; line-height:24.6949px; margin-top:29.88px; margin-bottom:0px; gap:normal; padding:0px; height:24.703125px; }
+[data-page="login"] .agreement { font-size:10.548px; line-height:17.4042px; }
+[data-page="login"] .agreement-copy { font-size:10.548px; line-height:17.4042px; }
+[data-page="login"] .warm-note { font-size:12.1475px; line-height:20.6507px; }
+[data-page="login"] .filings { font-size:12.1475px; line-height:20.6507px; gap:7px 20px; }
+[data-page="available"] .brand { font-size:14.148px; line-height:normal; margin-top:0px; margin-bottom:0px; gap:normal; padding:0px; height:70.03125px; width:273.359375px; }
+[data-page="available"] .agreement { font-size:10.548px; line-height:17.4042px; }
+[data-page="available"] .agreement-copy { font-size:10.548px; line-height:17.4042px; }
+[data-page="available"] .success-mark { font-size:14.148px; line-height:normal; margin-top:43.7625px; margin-bottom:0px; gap:normal; padding:0px; height:110.671875px; width:110.671875px; }
+[data-page="available"] .success-title { font-size:19.296px; line-height:27.0144px; margin-top:23.735px; margin-bottom:0px; gap:normal; padding:0px; height:27.015625px; }
+[data-page="available"] .account-control { font-size:14.148px; line-height:normal; margin-top:30.16px; margin-bottom:0px; gap:18px; padding:0px 20px; height:51.71875px; }
+[data-page="available"] .account-email { font-size:16.4632px; line-height:normal; margin-top:0px; margin-bottom:0px; gap:normal; padding:0px; height:auto; }
+[data-page="available"] .available-enter { font-size:19.296px; line-height:normal; margin-top:25.735px; margin-bottom:0px; gap:normal; padding:1px 6px; height:51.71875px; }
+[data-page="available"] .switch-button { font-size:16.4632px; line-height:24.6949px; margin-top:29.88px; margin-bottom:0px; gap:normal; padding:0px; height:24.703125px; }
+[data-page="available"] .warm-note { font-size:12.1475px; line-height:20.6507px; }
+[data-page="available"] .filings { font-size:12.1475px; line-height:20.6507px; gap:7px 20px; }
+[data-page="unavailable"] .brand { font-size:14.148px; line-height:normal; margin-top:0px; margin-bottom:0px; gap:normal; padding:0px; height:72.390625px; width:282.578125px; }
+[data-page="unavailable"] .unavailable-title { font-size:31.392px; line-height:42.3792px; margin-top:67.51px; margin-bottom:0px; gap:normal; padding:0px; height:42.375px; }
+[data-page="unavailable"] .unavailable-copy { font-size:16.9807px; line-height:31.4144px; margin-top:33.3075px; margin-bottom:0px; gap:normal; padding:0px; height:auto; }
+[data-page="unavailable"] .warm-note { font-size:12.1475px; line-height:20.6507px; }
+[data-page="unavailable"] .filings { font-size:12.1475px; line-height:20.6507px; gap:7px 20px; }
+
+.auth-cluster .email-input { padding:0 12px 0 48px; border-radius:10px; }
+.auth-cluster .mail-icon { left:16px; }
+.auth-cluster .otp-input { border-radius:10px; }
+.auth-cluster .account-control svg { width:21.6px; height:21.6px; }
+.agreement { gap:10px; padding-top:22px;}
+.agreement::before,.agreement::after { flex:0 0 18px; min-width:18px; max-width:18px;}
+.agreement .join { margin-inline:6px;}
+
+/* Owner delta v4: fixed dimensions. Top and right anchors remain those of v3. */
+.public-entry-page {
+  --v3-card-width:470px;
+  /* Owner chose preserving all inter-element gaps and increasing fixed height. */
+  --v3-card-height:630px;}
+.auth-cluster { width:410px; }
+[data-page="login"] .send-button { width:210px; }
+.agreement { bottom:29px;}
+.filings { top:calc(var(--v3-card-top) + var(--v3-card-height) + 30px);}
+
+@media (min-width:941px) {
+  .warm-note { max-width:calc(100% - var(--v3-card-right) - var(--v3-card-width) - 4vw - 4px);}
+}
+@media (max-width:940px) {
+  .page { min-width:502px; }
+}
+
+/* Owner delta v5: scale the entire live card uniformly to 80% about its
+   top-edge midpoint. Preserve all v4 internal proportions and line breaks.
+   Footer text retains its original size and follows the visual card bottom. */
+.auth-card {
+  transform:scale(.8);
+  transform-origin:50% 0;}
+.page-footer {
+  transform:translateY(calc(var(--v3-card-height) * -.2));
+}
+
+/* Owner delta v6: extend only the fixed panel height by 10%.
+   The existing 0.8 display scale, top/center anchor, cluster dimensions,
+   and footer tracking rules are unchanged. Visual size: 376 x 554.4px. */
+.public-entry-page { --v3-card-height:693px;}
+
+/* Frozen v7 legal sizing, separators and page trim; appearance is consolidated below. */
+.page .agreement,
+.page .agreement-copy { font-size:12.6576px; }
+.page .agreement::before,
+.page .agreement::after {
+  flex:0 0 39.6px;
+  min-width:39.6px;
+  max-width:39.6px;
+}
+.page .filings {
+  font-size:10.325375px;
+  font-variant-numeric:tabular-nums;}
+
+/* End the page 50px below the existing filing line box. Keep the scenery
+   at its v6 dimensions so this trims the bottom without reframing the city. */
+
+.page {
+  min-height:0;
+  height:calc(var(--v3-card-top) + var(--v3-card-height) * .8 + 30px + var(--v3-filing-height) + 50px);
+}
+.page .auth-stage { min-height:0; height:100%; }
+.scenery { bottom:auto; height:max(900px,100svh);}
+
+.auth-card::before {
+  inset:0;
+  height:auto;}
+.auth-card::after {
+  inset:1px;
+  width:auto;
+  aspect-ratio:auto;
+  border-radius:inherit;}
+
+/* v11 final appearance. Frozen geometry, type sizes and artwork remain above/below. */
+.public-entry-page {
+  --ink:#30353d;
+  --muted:#626a75;
+  --line:#dce2e9;
+  --surface-page:#f3f7fb;
+  --surface-control:#f7f9fb;
+  --primary-blue:#2b6aaf;
+  --primary-hover:#3070b4;
+  --primary-pressed:#275f9e;
+  --link-blue:#326cab;
+  --focus-ring:rgba(43,106,175,.10);
+  --text-secondary:#626a75;
+  --text-tertiary:#6b737e;
+  --scene-image:url("/public-entry/scene-city.webp");
+  font-family:var(--font-ui);
+  font-size:var(--ui-size);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+}
+.public-entry-page,.public-entry-page .scene-continuation { background:var(--surface-page); }
+
+.scenery,.scene-continuation::before {
+  background-color:var(--surface-page);
+  background-image:linear-gradient(rgba(246,249,253,.26),rgba(246,249,253,.26)),var(--scene-image);
+}
+.eyebrow { color:#59636f; }
+.eyebrow::before { background:#96a1ad; }
+
+/* One pure white panel, a uniform hairline and two downward spatial shadows. */
+.auth-card {
+  background:#fff;
+  border-color:#e7ebf0;
+  outline-color:transparent;
+  box-shadow:0 5px 12px -4px rgba(35,48,64,.16),0 24px 52px -14px rgba(35,48,64,.15);
+}
+.auth-card::before { background:none; opacity:1; }
+.auth-card::after { background:none; box-shadow:none; opacity:1; }
+
+/* Shared resting surface; blue is reserved for interaction. */
+.label { color:#343a43; }
+.mail-icon,.account-control svg { color:#7b8795; }
+.email-input,.otp-input,.account-control {
+  background:var(--surface-control);
+  border-color:var(--line);
+  box-shadow:none;
+  color:var(--ink);
+}
+.email-input,.otp-input { caret-color:var(--primary-blue); }
+.email-input::placeholder { color:#727c88; opacity:1; }
+.email-input:hover,.otp-input:hover:not(:focus) { border-color:#bdc7d3; }
+.email-input:focus,.otp-input:focus {
+  background:#fff;
+  border-color:var(--primary-blue);
+  box-shadow:0 0 0 3px var(--focus-ring);
+}
+.email-input[aria-invalid="true"] { border-color:#b95e63; }
+.email-input[aria-invalid="true"]:focus { box-shadow:0 0 0 3px rgba(185,94,99,.10); }
+.account-email { color:#3f4752; }
+
+/* Flat functional blue. Hover and press change tone without moving the button. */
+.primary-button,.available-enter {
+  color:#fff;
+  border-color:transparent;
+  background:var(--primary-blue);
+  box-shadow:0 1px 2px rgba(35,48,64,.08);
+}
+.primary-button:not(:disabled):hover {
+  border-color:transparent;
+  background:var(--primary-hover);
+  box-shadow:0 1px 2px rgba(35,48,64,.08);
+}
+.primary-button:not(:disabled):active {
+  background:var(--primary-pressed);
+  box-shadow:inset 0 1px 2px rgba(24,43,64,.08);
+}
+.enter-button:disabled {
+  color:#7d8895;
+  border-color:transparent;
+  background:#e8edf2;
+  box-shadow:none;
+}
+.text-button,.agreement a { color:var(--link-blue); }
+.text-button { background:transparent; }
+.text-button:hover,.agreement a:hover { color:var(--primary-pressed); }
+button:focus-visible,a:focus-visible { outline-color:rgba(43,106,175,.55); }
+
+/* Neutral text hierarchy; retain v10's UI family, weights and text-run widths. */
+.success-title,.unavailable-title { color:#30353d; }
+.unavailable-copy { color:var(--text-secondary); }
+.agreement,.warm-note { color:var(--text-tertiary); }
+.agreement::before,.agreement::after { background:#dce2e9; }
+.page .filings { font-family:var(--font-ui); color:var(--text-tertiary); }
+.filings a { color:inherit; }
+.filings a:hover { color:var(--link-blue); }
+
+
+/* Color/opacity only. The existing masks, raster, paths and 1s motion stay intact. */
+.success-halo-outer > use { opacity:.80; }
+.success-halo-inner > use { opacity:.55; }
+
+.label { font-weight:500;}
+
+.primary-button,.available-enter {
+  font-weight:500;}
+
+.text-button { font-weight:500;}
+
+.account-email { font-weight:500; letter-spacing:.29818px;}
+
+.agreement a { font-weight:500;}
+
+/* Preserve v7 text-run widths after replacing the monospaced filing face. */
+.page .filings a { letter-spacing:.1328125px; }
+.page .filings span { letter-spacing:-.0375px; }
+
+/* Keep the original 360:197 display box while using the untouched full-resolution PNG. */
+.hero-art { aspect-ratio:360 / 197; }
+
+/* Owner delta v9: only the requested artwork, colors, note breaks and motion. */
+.public-entry-page {
+  --v9-page-height:calc(var(--v3-card-top) + var(--v3-card-height) * .8 + 30px + var(--v3-filing-height) + 50px);}
+.page { z-index:1; }
+.scenery {
+  transform:translateY(-60px);
+  clip-path:inset(0 0 max(0px,calc(max(900px,100svh) - var(--v9-page-height))) 0);}
+/* Reveal the source's own water/reflections below the translated original crop.
+   Both surfaces retain the v8 cover size and crop. The final 60px gently meet
+   the unchanged page color. This fixed decoration never changes page geometry. */
+.scene-continuation {
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  clip-path:inset(calc(var(--v9-page-height) - 60px) 0 0 0);}
+.scene-continuation::before {
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:max(900px,100svh);
+  transform:translateY(-60px);
+  background-size:cover;
+  background-position:left center;
+  background-repeat:no-repeat;
+  mask-image:linear-gradient(to bottom,#000 calc(100% - 60px),transparent 100%);}
+.hero-art { translate:28.2842712475px 28.2842712475px; }
+.page .warm-note {
+  top:calc(var(--v3-card-top) + var(--v3-card-height));
+  width:max-content;
+  max-width:none;
+  white-space:nowrap;
+  /* Embedded Noto Sans SC: remove 4.65625px of leading/descent below the
+     last line's visible ink so its lower edge meets the card's lower edge. */
+  transform:translateY(calc(-100% + 4.65625px));
+}
+
+.success-mark { overflow:visible; }
+.success-halo { transform-box:view-box; transform-origin:50% 50%; }
+.success-check-cover { opacity:0; }
+/* Keep the completed white vector check visible, including after route re-renders. */
+.success-check-draw { opacity:1; stroke-dasharray:1; stroke-dashoffset:0; }
+.success-mark.is-animating .success-halo-outer {
+  animation:v9-halo-outer 2s cubic-bezier(.16,.65,.3,1) 1 both;
+}
+.success-mark.is-animating .success-halo-inner {
+  animation:v9-halo-inner 2s cubic-bezier(.16,.65,.3,1) 1 both;
+}
+.success-mark.is-animating .success-check-cover { animation:v9-check-cover 2s linear 1 both; }
+.success-mark.is-animating .success-check-draw {
+  stroke-dasharray:1;
+  animation:v9-check-draw 2s cubic-bezier(.35,0,.2,1) 1 both;
+}
+@keyframes v9-halo-outer {
+  0% { transform:scale(.53); opacity:0; }
+  100% { transform:scale(1); opacity:1; }
+}
+@keyframes v9-halo-inner {
+  0% { transform:scale(.71); opacity:0; }
+  100% { transform:scale(1); opacity:1; }
+}
+@keyframes v9-check-cover {
+  0%,99.999% { opacity:1; }
+  100% { opacity:0; }
+}
+@keyframes v9-check-draw {
+  0% { stroke-dashoffset:1; }
+  99.999% { stroke-dashoffset:0; }
+  100% { stroke-dashoffset:0; }
+}
+@media (max-width:940px) {
+  .scene-continuation { --v3-card-top:240px;}
+}
+@media (max-width:520px) {
+  .scene-continuation { --v3-card-top:222px;}
+}
+@media (prefers-reduced-motion:reduce) {
+  .success-mark.is-animating .success-halo,
+  .success-mark.is-animating .success-check-cover,
+  .success-mark.is-animating .success-check-draw { animation:none; }
+}
+
+/* Frozen v10 scroll continuity, 1s success motion and logo scale. */
+/* Give both halves of the scenery the same document-space scrolling origin.
+   Fill the taller of the document and viewport without changing content height. */
+body { position:relative;}
+.page,.scene-continuation {
+  --v9-page-height:calc(var(--v3-card-top) + var(--v3-card-height) * .8 + 30px + var(--v3-filing-height) + 50px);
+}
+.scene-continuation {
+  position:absolute;
+  min-height:100svh;
+  overflow:clip;}
+.scenery {
+  mask-image:linear-gradient(to bottom,#000 calc(100% - 60px),transparent 100%);}
+@media (max-width:940px) {
+  .scene-continuation { min-width:502px;}
+  .scene-continuation::before { background-position:22% center;}
+}
+/* Scale the artwork only: keep its lower midpoint and all flow spacing. */
+.brand {
+  transform:scale(1.05);
+  transform-origin:50% 100%;
+}
+
+.success-mark.is-animating .success-halo,
+.success-mark.is-animating .success-check-cover,
+.success-mark.is-animating .success-check-draw {
+  animation-duration:1s;
+}
+
+
+/* Owner tall-card follow-up: retain the frozen 0.8 display scale, top/right
+   anchors and internal dimensions; only panel whitespace grows with svh. */
+.public-entry-page { --v3-card-height:max(693px,100svh); }
+.page:not([data-page="unavailable"]) .auth-cluster {
+  /* Agreement keeps its 29px bottom inset, 22px padding and existing line box. */
+  top:calc((100% - 29px - 22px - 17.4042px) / 2);
+}
+.page .warm-note {
+  /* The scaled panel begins 90% of its layout width left of its right anchor. */
+  width:min(760px,calc(100% - var(--v3-card-right) - var(--v3-card-width) * .9 - 4vw - 3em));
+  max-width:none;
+  white-space:normal;
+  transform:translateY(-100%);
+  container:safety-note / inline-size;
+}
+.warm-note-label,.warm-note-body { display:block; }
+.warm-note-wide-break { display:none; }
+/* The first sentence is 55 full-width characters in the unchanged font. */
+@container safety-note (min-width:55em) {
+  .warm-note-wide-break { display:initial; }
+}
+/* Keep the existing stacked narrow-window layout. The filing retains its
+   30px card gap; the safety note follows it in flow without clipping. */
+@media (max-width:940px) {
+  .page { height:auto; }
+  .page .auth-stage { height:auto; padding-bottom:0; }
+  .page .page-footer {
+    position:relative; inset:auto; transform:none;
+    display:flex; flex-direction:column; align-items:center; gap:30px;
+    margin:calc(var(--v3-card-height) * -.2 + 30px) 0 0;
+    padding:0 24px 50px;
+  }
+  .page .filings { position:static; transform:none; order:0; }
+  .page .warm-note {
+    position:static; transform:none; order:1; width:100%; max-width:none;
+  }
+}
+
+/* Preserve the access-card proportions with the approved, taller wordmark. */
+.public-entry-page .auth-card .brand { width: min(145px, 37%); height: auto; }
+.public-entry-page p.hero-art { font: 500 34px/1.5 var(--font-sans); color: var(--brand-strong); }

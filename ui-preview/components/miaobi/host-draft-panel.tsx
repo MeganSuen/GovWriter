@@ -16,18 +16,19 @@ import {
   MessageCircle,
 } from 'lucide-react'
 
-import type { SelectionAnchor } from './selection-anchor'
+import type { SelectionAnchor } from './draft-evidence-types'
 import type { HostTextHighlightRange } from '@/lib/host-version-diff'
 import type {
   HostDraftAnnotation,
   HostDraftEvidence,
 } from '@/lib/host-draft-presentation'
 import { cn } from '@/lib/utils'
-import styles from './draft-panel.module.css'
+import styles from './workspace-representative.module.css'
 
 export type { HostDraftAnnotation, HostDraftEvidence } from '@/lib/host-draft-presentation'
 
 type HostDraftPanelProps = {
+  draftLabel?: string
   versionNo: number
   baseVersionNo?: number
   text: string
@@ -35,7 +36,7 @@ type HostDraftPanelProps = {
   annotations?: HostDraftAnnotation[]
   workVersionId?: string
   onCopy: (cleanText: string) => void | Promise<void>
-  onDownload?: (cleanText: string) => void
+  onDownload: (cleanText: string) => void
   onAskSelection?: (anchor: SelectionAnchor) => void
   resolveSelectionEvidence?: (anchor: SelectionAnchor) => HostDraftEvidence | null
   onAnnotationCommit?: (annotationId: string, value: string) => void
@@ -81,6 +82,7 @@ function selectionOffset(root: HTMLElement, node: Node, offset: number) {
 
 export function HostDraftPanel({
   versionNo,
+  draftLabel = '主持稿',
   baseVersionNo,
   text,
   diffRanges = EMPTY_DIFF_RANGES,
@@ -208,7 +210,7 @@ export function HostDraftPanel({
     ? resolveSelectionEvidence?.(selectionUi.anchor) ?? {
         classification: '普通组织语言' as const,
         title: '当前版本没有保存可定位的外部依据',
-        description: '这段文字可以选入引用框，作为后续修改的上下文。',
+        description: '这段文字可继续询问稿主任，但不会为了填满依据而虚构来源。',
       }
     : null
 
@@ -228,8 +230,8 @@ export function HostDraftPanel({
     tabIndex={-1}
   >
     <header className={styles.draftPanelHeader}>
-      <div className={styles.draftRibbon} aria-label={`主持稿第 ${versionNo} 版`}>
-        <span className={styles.draftRibbonTitle}>主持稿 v{versionNo}</span>
+      <div className={styles.draftRibbon} aria-label={`${draftLabel}第 ${versionNo} 版`}>
+        <span className={styles.draftRibbonTitle}>{draftLabel} v{versionNo}</span>
         {baseVersionNo !== undefined && <span className={styles.draftRibbonSource}>
           基于 v{baseVersionNo} 修改
         </span>}
@@ -249,7 +251,7 @@ export function HostDraftPanel({
           尚有 {pendingCount} 项表述待确认
         </span>}
         <span className={styles.draftHeaderSeparator} aria-hidden />
-        {onDownload && <button
+        <button
           type="button"
           onClick={() => onDownload(cleanText)}
           aria-label="按公文格式下载 Word"
@@ -257,7 +259,7 @@ export function HostDraftPanel({
           className={cn(styles.control, styles.draftHeaderIcon)}
         >
           <Download aria-hidden />
-        </button>}
+        </button>
         <button
           type="button"
           onClick={() => void handleCopy()}
@@ -360,7 +362,7 @@ export function HostDraftPanel({
         disabled={!onAskSelection}
       >
         <MessageCircle aria-hidden />
-        引用到输入框
+        询问稿主任
       </button>
       <span className={styles.draftToolbarSeparator} aria-hidden />
       <button

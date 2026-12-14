@@ -1,5 +1,5 @@
-import { HostDraftPanelPreview } from '@/components/host-draft-panel-preview'
+import { redirect } from 'next/navigation'
 
-export default function Page() {
-  return <HostDraftPanelPreview />
+export default function Home() {
+  redirect('/workspace?activity=technology-transfer')
 }
