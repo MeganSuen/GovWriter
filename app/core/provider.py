@@ -112,10 +112,19 @@ class HttpProvider:
         return {**payload, "body": canonical(body), "reserve_cny": str(fee),
                 "repeat_of": attempt["id"], "repeat_reason": entry["reason"]}
 
-    def authorize_send(self, db, store, payload):
-        expires = datetime.fromisoformat(self.contract["valid_until"])
-        if expires.tzinfo is None or datetime.now(timezone.utc) >= expires:
+    def _require_trial_window(self):
+        try:
+            trial_end = datetime.fromisoformat(self.contract["trial_not_after"])
+            call_end = datetime.fromisoformat(self.contract["valid_until"])
+        except (KeyError, TypeError, ValueError) as exc:
+            raise Denied("Explicit trial and call deadlines are required.") from exc
+        if trial_end.tzinfo is None or call_end.tzinfo is None:
+            raise Denied("Trial and call deadlines require explicit time zones.")
+        if datetime.now(timezone.utc) >= min(trial_end, call_end):
             raise Denied("Trial permission has expired.")
+
+    def authorize_send(self, db, store, payload):
+        self._require_trial_window()
         sent = []
         for row in db.execute("SELECT request FROM attempts WHERE state!='prepared'"):
             prior = store.read(row["request"])
@@ -133,6 +142,7 @@ class HttpProvider:
         return asyncio.run(self._stream(payload, visible))
 
     async def _stream(self, payload, visible):
+        self._require_trial_window()
         limits = self.contract["roles"][payload["role"]]
         timeout = httpx.Timeout(limits["idle_seconds"], connect=limits["connect_seconds"])
         finish, done, usage = None, False, None

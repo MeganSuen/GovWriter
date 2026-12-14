@@ -100,3 +100,13 @@ test('draft panel keeps the approved single-line header geometry and clean expor
   assert.match(workspace, /onAnnotationCommit=/u)
   assert.doesNotMatch(workspace, /baseVersionNo=\{version\.version_no - 1\}/u)
 })
+
+test('missing passage evidence stays unclassified and saved evidence retains its category', () => {
+  const panel = fs.readFileSync('components/miaobi/host-draft-panel.tsx', 'utf8')
+  const fallback = panel.split('const selectionEvidence = selectionUi')[1].split('const handleAsk')[0]
+  assert.match(fallback, /resolveSelectionEvidence\?\.\(selectionUi\.anchor\) \?\?/u)
+  assert.match(fallback, /classification: '未找到已保存依据'/u)
+  assert.match(fallback, /可结合原始材料核对，或引用该段文字向主任询问。/u)
+  assert.doesNotMatch(fallback, /普通组织语言/u)
+  assert.match(panel, /\{selectionEvidence\.classification\}/u)
+})

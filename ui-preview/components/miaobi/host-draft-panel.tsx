@@ -208,9 +208,10 @@ export function HostDraftPanel({
   }
   const selectionEvidence = selectionUi
     ? resolveSelectionEvidence?.(selectionUi.anchor) ?? {
-        classification: '普通组织语言' as const,
-        title: '当前版本没有保存可定位的外部依据',
-        description: '这段文字可继续询问稿主任，但不会为了填满依据而虚构来源。',
+        classification: '未找到已保存依据' as const,
+        title: null,
+        description: '可结合原始材料核对，或引用该段文字向主任询问。',
+        url: undefined,
       }
     : null
 
@@ -383,7 +384,7 @@ export function HostDraftPanel({
         onPointerDown={(event) => event.stopPropagation()}
       >
         <span className={styles.draftEvidenceKicker}>{selectionEvidence.classification}</span>
-        <strong>{selectionEvidence.title}</strong>
+        {selectionEvidence.title && <strong>{selectionEvidence.title}</strong>}
         <span>{selectionEvidence.description}</span>
         {selectionEvidence.url && <a
           href={selectionEvidence.url}

@@ -10,7 +10,7 @@ A LangGraph-powered writing agent for China's public-sector institutions — 体
 
 GovWriter serves Party and government bodies, public institutions, and state-owned enterprises. Its agent workflow applies institutional writing know-how to match wording to the speaker’s authority, verify protocol and forms of address, exercise professional judgment about business claims, and tie material assertions to their evidence.
 
-[45 institutional writing rules](rules/RULER.zh-CN.md) · [Agent workflow](#agent-workflow--architecture) · [Quick start](#quick-start)
+[Workspace](#verified-access--writing-workspace) · [Protocol and identity](#protocol-and-identity-checks) · [Evidence-grounded revision](#versioned-review--evidence-grounded-revision) · [Domain knowledge](#institutional-role-registry--domain-knowledge) · [LangGraph architecture](#agent-workflow--architecture) · [Quick start](#quick-start)
 
 ## Verified Access & Writing Workspace
 
@@ -161,9 +161,20 @@ flowchart LR
     D --> V["View, copy clean text, or export DOCX"]
 ```
 
-- **LangGraph runtime.** The ordinary-news workflow uses Prepare, Select, Write, and Deliver. It stores the evidence manifest and saved model responses so work can resume from an accepted stage. A separate, durable graph checkpoint and SQLite business transactions support recovery and immutable manuscript versions. [Workflow](app/workflows/news.py) · [Evidence decisions](app/workflows/news_evidence.py) · [Transactional storage](app/core/store.py)
-- **Rules and mature modules.** The Ruler, writing guide, ordinary-news rules, and delivery criteria encode institutional stance, speaking authority, evidentiary boundaries, and delivery conventions. The archived modules independently provide roster and form-of-address projection, fact inheritance, targeted revision, client certificate enrollment, and editable Word generation. [45 writing rules](rules/RULER.zh-CN.md) · [Writing guide](rules/ordinary-news/writing_guide.json) · [Ordinary-news rule](rules/ordinary-news/product_rule_govwriter_news.json) · [Delivery criteria](rules/ordinary-news/delivery_gate.json) · [Archived modules](govwriter_legacy/README.md)
-- **Preview and identity.** The high-fidelity manuscript workspace runs original components with isolated example data. The writing runtime uses a local token and a scoped certificate record. The separate mTLS reference adapter extracts identity from a verified private ingress. [Workspace preview](ui-preview/) · [Certificate identity adapter](examples/mtls/README.md)
+The three modules capture different parts of the same institutional writing product. Each can be run independently.
+
+- [`app/`](app/) runs the Prepare, Select, Write, and Deliver nodes for ordinary news. A durable graph checkpoint and SQLite transactions preserve evidence manifests, model responses, and immutable versions. The runtime authenticates a local token against a scoped certificate record. [Workflow](app/workflows/news.py) · [Evidence decisions](app/workflows/news_evidence.py) · [Transactional storage](app/core/store.py)
+- [`ui-preview/`](ui-preview/) runs the original high-fidelity manuscript workspace with isolated example data for preparation, evidence lookup, revision, and review.
+- [`govwriter_legacy/`](govwriter_legacy/README.md) provides reusable modules for protocol and forms of address, fact inheritance, targeted revision, formal Word formatting, and certificate issuance. The separate [mTLS adapter](examples/mtls/README.md) reads client identity from a verified private ingress.
+
+[45 writing rules](rules/RULER.zh-CN.md) · [Writing guide](rules/ordinary-news/writing_guide.json) · [Ordinary-news rule](rules/ordinary-news/product_rule_govwriter_news.json) · [Delivery criteria](rules/ordinary-news/delivery_gate.json) · [How the workflow applies the rules](docs/news-workflow.md)
+
+**Example from the simulated order-fulfilment workshop.** The [agenda](tests/fixtures/order-workshop/AGENDA.md), [event record](tests/fixtures/order-workshop/ACTIVITY_RECORD.md), and [evidence regression](tests/test_news_evidence.py) show how source facts carry through to the writer's input. The table gives sample editorial wording.
+
+| Source material | Editorial judgment | Sample wording |
+| --- | --- | --- |
+| The agenda schedules breakout discussions. The event record confirms 11 companies attended, four of which took part in breakouts. | Use the confirmed turnout and keep the four within the total of 11. | Eleven companies attended the workshop, including four that joined breakout discussions. |
+| Two companies received tailored document checklists. The event record confirms no formal loan application intake, credit approval, contract signing, or disbursement. | Report the specific services provided and keep lending milestones distinct. | The branch demonstrated how to map cash flow against order milestones and provided two companies with tailored lists of supporting documents. |
 
 ## Quick Start
 
@@ -189,17 +200,27 @@ python3.12 -m venv "$demo/venv"
 "$demo/venv/bin/python" -m govwriter_legacy ui-preview/public/demo/host-v2.txt "$demo/host.docx"
 mkdir "$demo/data"
 "$demo/venv/bin/python" -m app --data "$demo/data" issue --output "$demo/data/local.token"
+```
+
+Start the local service when ready to view the runtime.
+
+```sh
 "$demo/venv/bin/python" -m app --data "$demo/data" serve
 ```
 
-Sign in at `http://localhost:8765` with the local token in `"$demo/data/local.token"`. Live-model drafting requires a released rule and knowledge pack and an approved provider contract. The current runtime admits new live jobs through 23:59 on December 31, 2026, Shanghai time. [Knowledge configuration](docs/knowledge.md) · [Optional certificate dependency and setup](examples/mtls/README.md)
+Sign in at `http://localhost:8765` with the local token in `"$demo/data/local.token"`. Model dispatch requires a released rule and knowledge pack and an approved trial contract with both deadlines still in effect. [Trial configuration](docs/news-workflow.md#trial-window-and-offline-verification) · [Knowledge configuration](docs/knowledge.md) · [Optional certificate dependency and setup](examples/mtls/README.md)
 
 ### Tests and current status
 
-Run the runtime and manuscript checks from the repository root with the environment created above. The legacy checks use the optional certificate dependency.
+For offline verification, run this command from the repository root with the Python environment created above. It exercises the LangGraph workflow, SQLite persistence, recovery, and delivery with a deterministic provider and temporary databases and knowledge fixtures. It runs without credentials, private knowledge bases, or a listening service.
 
 ```sh
 "$demo/venv/bin/python" -B -m pytest tests/test_news_evidence.py tests/test_news_lifecycle.py
+```
+
+The legacy checks use the optional certificate dependency. Install the workspace dependencies above before running its tests.
+
+```sh
 "$demo/venv/bin/python" -m pip install -r examples/mtls/requirements.txt
 "$demo/venv/bin/python" -B -m pytest tests/legacy
 (cd ui-preview && node --test tests/*.test.cjs)

@@ -404,8 +404,9 @@ def test_candidate_role_previews_and_writer_only_grant_wait(setup, monkeypatch):
     role = {"model": "fixture", "max_tokens": 100, "max_request_bytes": 100000,
             "connect_seconds": 1, "idle_seconds": 1, "absolute_seconds": 2,
             "retry_max_tokens": 200, "reserve_cny": "0.01"}
+    deadline = (datetime.now(timezone.utc) + timedelta(days=1)).isoformat()
     contract = {"endpoint": "http://127.0.0.1:62001/chat/completions", "decision": "test",
-                "valid_until": (datetime.now(timezone.utc) + timedelta(days=1)).isoformat(), "max_calls": 2,
+                "trial_not_after": deadline, "valid_until": deadline, "max_calls": 2,
                 "max_active_seconds": 4, "max_fee_cny": "0.02",
                 "roles": {"prepare": role}, "approved_runs": {
                     state["item"]: {"pack": pack, "message_hashes": {"prepare": [permitted_request]},

@@ -9,16 +9,18 @@ import time
 
 from docx import Document
 from fastapi.testclient import TestClient
+import httpx
 from langgraph.checkpoint.sqlite import SqliteSaver
 import pytest
 
 from app.app import Worker, make_app
+from app.core import provider as provider_module
 from app.core import store as store_module
 from app.core.knowledge import BANK, POLITICS, approved_release, retrieve
 from app.core.materials import clean_text, parse_material
 from app.workflows.news import News
 from app.core.provider import Receipt
-from app.core.store import Conflict, REQUIRED, OPTIONAL, Store, sha
+from app.core.store import Conflict, Denied, REQUIRED, OPTIONAL, Store, sha
 from fixture_kb import synthetic_final
 
 
@@ -82,8 +84,10 @@ class MechanicalTransport:
 
 @pytest.fixture
 def setup(tmp_path, monkeypatch):
-    # The synthetic replay stays usable after the frozen live admission window.
-    monkeypatch.setattr(store_module, "BATCH_END", datetime.now(timezone.utc) + timedelta(days=1))
+    def reject_network(*_args, **_kwargs):
+        pytest.fail("Offline verification must not make external HTTP requests.")
+
+    monkeypatch.setattr(httpx.AsyncClient, "stream", reject_network)
     bank = approved_release(synthetic_final(tmp_path, BANK), BANK)
     politics = approved_release(synthetic_final(tmp_path, POLITICS), POLITICS)
     store = Store(tmp_path)
@@ -100,6 +104,20 @@ def setup(tmp_path, monkeypatch):
         store.decide(p["id"], p["sha256"], "mechanism fixture decision")
     pack = store.release([p["id"] for p in proposals])
     return store, owner, stranger, pack
+
+
+@pytest.fixture
+def after_trial(monkeypatch):
+    timestamp = datetime(2027, 1, 1, tzinfo=timezone.utc)
+
+    class FrozenDateTime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return timestamp.astimezone(tz) if tz is not None else timestamp.replace(tzinfo=None)
+
+    monkeypatch.setattr(store_module, "datetime", FrozenDateTime)
+    monkeypatch.setattr(provider_module, "datetime", FrozenDateTime)
+    return timestamp
 
 
 def local_client(root, provider=lambda: None):
@@ -147,7 +165,7 @@ def _receipt(api, version):
     return actual
 
 
-def test_normal_api_duplicate_successor_and_read_version_after_restart(setup, monkeypatch):
+def test_normal_api_duplicate_successor_and_read_version_after_restart(setup, monkeypatch, after_trial):
     # Controlled storage fault, only in this mechanism test, after normal pre-freeze checks.
     save = Store.manifest
     def miss_core(self, run_id, selected, *, prior=None, missing=()):
@@ -161,6 +179,7 @@ def test_normal_api_duplicate_successor_and_read_version_after_restart(setup, mo
         assert api.get("/").status_code == 200
         assert api.get("/api/runs").status_code == 403
         run, form = _submit(api)
+        assert store.run(run)["created"] == after_trial.isoformat()
         assert api.post("/api/runs", json=form, headers=_auth()).json() == {"run": run}
         assert api.post("/api/runs", json={**form, "target": "500"}, headers=_auth()).status_code == 409
         assert api.get("/api/runs/" + run, headers=_auth("fixture-other-credential")).status_code == 403
@@ -332,11 +351,8 @@ def test_explicit_length_clarification_can_be_answered_without_losing_material(s
         assert status["previous"] == run
 
 
-def test_real_egress_settings_stay_local_and_validate_bound_retry(setup):
-    from app.core.provider import HttpProvider, Incomplete, invoke
-    from app.workflows.news import accept_article
-    from app.core.store import Unavailable
-
+@pytest.fixture
+def trial_request(setup):
     store, owner, _, pack = setup
     form = {"event": "传输机制", "target": "550", "attachments": [], "details": "正文已记。"}
     run = store.admit(owner, "transport-001", form)
@@ -348,13 +364,27 @@ def test_real_egress_settings_stay_local_and_validate_bound_retry(setup):
     }
     contract = {
         "endpoint": "http://127.0.0.1:62001/chat/completions", "decision": "mechanism fixture",
-        "max_calls": 2, "max_fee_cny": "0.25", "max_active_seconds": 4, "valid_until": deadline,
+        "max_calls": 2, "max_fee_cny": "0.25", "max_active_seconds": 4,
+        "trial_not_after": deadline, "valid_until": deadline,
         "roles": {"prepare": role, "writer": role},
         "approved_runs": {state["item"]: {
             "pack": pack, "message_hashes": {"writer": []},
             "input_digests": {"writer": [state["input_ref"]]}, "allow_derived_preparation": True,
         }},
     }
+    messages = [{"role": "user", "content": "mechanism only"}]
+    inputs = {"item": state["item"], "pack": pack, "input_digests": [state["input_ref"]]}
+    return store, run, contract, messages, inputs
+
+
+def test_real_egress_settings_stay_local_and_validate_bound_retry(trial_request):
+    from app.core.provider import HttpProvider, Incomplete, invoke
+    from app.workflows.news import accept_article
+    from app.core.store import Unavailable
+
+    store, run, contract, messages, inputs = trial_request
+    state = store.run(run)
+    pack = state["pack"]
 
     class TransportBudgetFake(HttpProvider):
         def stream(self, payload, visible):
@@ -369,8 +399,6 @@ def test_real_egress_settings_stay_local_and_validate_bound_retry(setup):
     policy["prepare"] = [state["input_ref"]]
     assert provider.eligible_knowledge(state["item"], pack, state["input_ref"])
     assert not provider.eligible_knowledge(state["item"], pack, "unapproved")
-    messages = [{"role": "user", "content": "mechanism only"}]
-    inputs = {"item": state["item"], "pack": pack, "input_digests": [state["input_ref"]]}
     with pytest.raises(Incomplete):
         invoke(store, run, "writer", provider, messages, inputs, accept_article)
     with store.connect() as db:
@@ -386,6 +414,36 @@ def test_real_egress_settings_stay_local_and_validate_bound_retry(setup):
     assert adopted == ARTICLE and receipt["previous"] == previous
     saved, replay = invoke(store, run, "writer", provider, messages, inputs, accept_article)
     assert (saved, replay["id"]) == (adopted, receipt["id"]) and len(sent) == 2
+
+
+@pytest.mark.parametrize(("deadline", "value", "reason"), [
+    ("trial_not_after", "2026-12-31T23:59:00+08:00", "expired"),
+    ("valid_until", "2027-01-01T00:00:00+00:00", "expired"),
+    ("trial_not_after", None, "deadlines are required"),
+    ("trial_not_after", "2027-01-02T00:00:00", "explicit time zones"),
+])
+def test_trial_window_denies_external_send(trial_request, after_trial, deadline, value, reason):
+    from app.core.provider import HttpProvider, invoke
+    from app.workflows.news import accept_article
+
+    store, run, contract, messages, inputs = trial_request
+    future = (after_trial + timedelta(days=1)).isoformat()
+    contract.update(trial_not_after=future, valid_until=future)
+    if value is None:
+        del contract[deadline]
+    else:
+        contract[deadline] = value
+    provider = HttpProvider(contract, lambda: pytest.fail("No credential may be retrieved."))
+
+    with pytest.raises(Denied, match=reason):
+        invoke(store, run, "writer", provider, messages, inputs, accept_article)
+    with store.connect() as db:
+        attempt = db.execute("SELECT state,receipt FROM attempts WHERE run=?", (run,)).fetchone()
+        assert tuple(attempt) == ("prepared", None)
+
+    payload = provider.request("writer", messages, inputs)
+    with pytest.raises(Denied, match=reason):
+        provider.stream(payload, lambda _: pytest.fail("No provider response may be read."))
 
 
 def test_unapproved_provider_saves_preview_without_attempt(setup):

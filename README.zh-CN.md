@@ -8,7 +8,7 @@
 
 稿主任是一个采用 LangGraph 编排的体制内写作智能体，面向中国党政机关、事业单位和国有企业的正式文稿写作。它把体制内写作智慧融入智能体工作流，让稿件用语符合发言权限和机构站位，让礼宾称谓经过核对，让专业业务判断和重要表述有据可查。
 
-[45 条体制内写作规则](rules/RULER.zh-CN.md) · [Agent 工作流](#agent-工作流与工程架构) · [快速开始](#快速开始)
+[文稿工作台](#身份核验与正式文稿工作台) · [礼宾称谓](#礼宾称谓与身份核验) · [有据修订](#逐版核稿与有据修订) · [领域知识](#机构职务体系与领域知识) · [LangGraph 架构](#agent-工作流与工程架构) · [快速开始](#快速开始)
 
 ## 身份核验与正式文稿工作台
 
@@ -159,9 +159,20 @@ flowchart LR
     D --> V["页面、清洁复制与 DOCX"]
 ```
 
-- **LangGraph 运行时。** 普通通讯工作流由写前核证、选材、写稿和交付四个节点组成。证据清单与模型答卷持久保存，从已接受的环节恢复。独立的图检查点和 SQLite 业务事务支持恢复及不可变稿件版本。[工作流](app/workflows/news.py) · [证据判断](app/workflows/news_evidence.py) · [事务存储](app/core/store.py)
-- **规则与成熟模块。** Ruler、写作指南、普通通讯规则与交付规则固化机构站位、发言权限、事实边界和交付规范。旧版模块可独立完成名单与称谓投影、事实继承、定点修订、证书登记及可编辑 Word 生成。[45 条写作规则](rules/RULER.zh-CN.md) · [写作指南](rules/ordinary-news/writing_guide.json) · [普通通讯规则](rules/ordinary-news/product_rule_govwriter_news.json) · [交付规则](rules/ordinary-news/delivery_gate.json) · [旧版模块](govwriter_legacy/README.md)
-- **工作台预览与身份。** 高保真文稿工作台用独立的示例数据运行原有组件。写稿运行时采用本地令牌及带权限范围的证书记录。独立的 mTLS 参考适配器从已核验的私有入口获取客户端证书身份。[工作台预览](ui-preview/) · [证书身份适配器](examples/mtls/README.md)
+三个模块沉淀同一体制内写作产品的不同能力，可分别运行。
+
+- [`app/`](app/) 运行普通通讯的写前核证、选材、写稿与交付四个节点。持久化图检查点和 SQLite 事务保存证据清单、模型答卷及不可变稿件版本。运行时用带权限范围的证书记录核验本地令牌。[工作流](app/workflows/news.py) · [证据判断](app/workflows/news_evidence.py) · [事务存储](app/core/store.py)
+- [`ui-preview/`](ui-preview/) 用独立示例数据运行原有高保真文稿工作台，展示准备卡、选区依据、修订及核稿。
+- [`govwriter_legacy/`](govwriter_legacy/README.md) 提供可独立复用的礼宾称谓、事实继承、定点修订、公文排版和证书签发。另有独立的 [mTLS 参考适配器](examples/mtls/README.md)，从已核验的私有入口获取客户端证书身份。
+
+[45 条写作规则](rules/RULER.zh-CN.md) · [写作指南](rules/ordinary-news/writing_guide.json) · [普通通讯规则](rules/ordinary-news/product_rule_govwriter_news.json) · [交付规则](rules/ordinary-news/delivery_gate.json) · [规则适用与核稿分工](docs/news-workflow.md)
+
+**模拟订单履约服务工作坊。** [议程](tests/fixtures/order-workshop/AGENDA.md)、[会后记录](tests/fixtures/order-workshop/ACTIVITY_RECORD.md)及[证据回归](tests/test_news_evidence.py)展示了事实如何进入写稿输入。下表给出示例写法。
+
+| 原始材料 | 专业判断 | 写作表达 |
+| --- | --- | --- |
+| 议程安排预约企业分桌交流。会后记录载明 11 家企业到场，其中 4 家参加分桌交流。 | 以会后记录核准实际参与范围，4 家计入到场总数。 | 11 家企业参加工作坊，其中 4 家参加分桌交流。 |
+| 两家企业分别收到针对各自业务的补充材料清单。现场未受理正式贷款申请，未办理授信审批、合同签署或资金发放。 | 据实写服务动作，区分材料辅导、受理、审批、签约与投放。 | 支行结合订单履约节点演示现金流梳理方法，并向两家企业分别提供补充材料清单。 |
 
 ## 快速开始
 
@@ -187,17 +198,27 @@ python3.12 -m venv "$demo/venv"
 "$demo/venv/bin/python" -m govwriter_legacy ui-preview/public/demo/host-v2.txt "$demo/host.docx"
 mkdir "$demo/data"
 "$demo/venv/bin/python" -m app --data "$demo/data" issue --output "$demo/data/local.token"
+```
+
+需要查看运行界面时，启动本地服务。
+
+```sh
 "$demo/venv/bin/python" -m app --data "$demo/data" serve
 ```
 
-打开 `http://localhost:8765`，使用 `"$demo/data/local.token"` 中的本地令牌登录。调用模型写稿需要已发布的规则与知识包和经批准的模型调用合同。当前运行时接收真实模型新任务的截止时间为上海时间 2026 年 12 月 31 日 23:59。[知识库配置](docs/knowledge.md) · [证书可选依赖及配置](examples/mtls/README.md)
+打开 `http://localhost:8765`，使用 `"$demo/data/local.token"` 中的本地令牌登录。外发模型请求需要已发布的规则与知识包，以及经批准且试跑和调用期限均有效的合同。[试跑期限配置](docs/news-workflow.md#trial-window-and-offline-verification) · [知识库配置](docs/knowledge.md) · [证书可选依赖及配置](examples/mtls/README.md)
 
 ### 测试与开发状态
 
-在仓库根目录使用上面创建的环境运行检查。旧版模块的测试使用可选证书依赖。
+在仓库根目录使用上述 Python 环境执行离线验证。测试用确定性提供器、临时数据库及模拟知识材料，覆盖 LangGraph 工作流、SQLite 持久化、恢复和交付。无需凭据、私有知识库或启动本地服务。
 
 ```sh
 "$demo/venv/bin/python" -B -m pytest tests/test_news_evidence.py tests/test_news_lifecycle.py
+```
+
+旧版模块的测试使用可选证书依赖。工作台测试使用上面已安装的前端依赖。
+
+```sh
 "$demo/venv/bin/python" -m pip install -r examples/mtls/requirements.txt
 "$demo/venv/bin/python" -B -m pytest tests/legacy
 (cd ui-preview && node --test tests/*.test.cjs)

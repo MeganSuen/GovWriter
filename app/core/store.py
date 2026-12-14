@@ -8,7 +8,6 @@ import tempfile
 import uuid
 from contextlib import contextmanager
 from datetime import datetime, timezone
-from zoneinfo import ZoneInfo
 from pathlib import Path
 
 from .materials import event_source
@@ -111,7 +110,6 @@ CREATE TABLE IF NOT EXISTS versions (
 );
 """
 
-BATCH_END = datetime(2026, 12, 31, 23, 59, tzinfo=ZoneInfo("Asia/Shanghai"))
 
 REQUIRED = {
     "kb_business": "institution_shared",
@@ -359,8 +357,6 @@ class Store:
                 if replay["intent"] != intent:
                     raise Conflict("This submission identifier already belongs to different input.")
                 return replay["id"]
-            if datetime.now(timezone.utc) >= BATCH_END:
-                raise Unavailable("The approved Batch 1 admission has ended.")
             current = db.execute("SELECT id FROM current_pack").fetchone()
             if not current:
                 raise Unavailable("The local writing package is awaiting approval.")
