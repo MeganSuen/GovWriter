@@ -2,6 +2,7 @@
 body { margin: 0 }
 header { display: flex; gap: 1.2rem; align-items: baseline; background: #193e35; color: white; padding: 1rem max(1rem, calc((100vw - 1200px)/2)) }
 header strong { font-size: 1.35rem }
+header strong img { display: block; width: auto; height: 2.1rem }
 main { max-width: 1200px; margin: 1.4rem auto; padding: 0 1rem }
 #workspace { display: grid; gap: 1rem; grid-template-columns: minmax(300px, .8fr) minmax(330px, 1.2fr) }
 [hidden] { display: none !important }

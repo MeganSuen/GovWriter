@@ -77,7 +77,12 @@ export function HostDraftPanelPreview() {
   return <main className="min-h-screen bg-[#fcfdfe] px-8 py-12 text-[#30353d]">
     <div className="mx-auto max-w-[960px]">
       <div className={styles.draftPanelMessage}>
-        <div className={styles.agentLabel}>稿主任 · 主持稿交互预览</div>
+        <div className={styles.agentLabel}>
+          {/* The original PNG is served directly to preserve the supplied brand artwork. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/govwriter-wordmark.png" alt="稿主任" width={340} height={260} />
+          <span>主持稿交互预览</span>
+        </div>
         <HostDraftPanel
           versionNo={4}
           baseVersionNo={1}

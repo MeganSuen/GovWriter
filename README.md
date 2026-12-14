@@ -2,11 +2,68 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-A LangGraph-powered writing agent for China's public-sector institutions (体制内写作). GovWriter turns event materials and institution-specific writing rules into Chinese news drafts with traceable evidence and a versioned Word handoff.
+<img src="app/static/govwriter-wordmark.png" width="220" alt="GovWriter wordmark">
 
-[Quick start](#quick-start) · [Workflow](#workflow) · [Writing methods](#writing-methods) · [Knowledge](#knowledge) · [UI preview](#ui-preview)
+[Overview](#overview) · [Product Preview](#product-preview) · [Institutional Writing Know-how](#institutional-writing-know-how) · [System Architecture](#system-architecture) · [Quick Start](#quick-start) · [Security & Knowledge Integration](#security--knowledge-integration) · [Project Status](#project-status)
 
-## Quick start
+## Overview
+
+A LangGraph-powered writing agent for China's public-sector institutions — 体制内写作智能体.
+
+GovWriter is built for formal writing by China’s Party and government bodies, public institutions, and state-owned enterprises. Its agent workflow uses institutional writing know-how to check who can speak for an institution, determine which claims the sources support, choose a fitting register, and preserve verified facts during revision.
+
+The working graph takes ordinary news assignments from form and attachment intake to a traceable evidence manifest, a saved manuscript, and editable Word delivery. The writing rules also cover event scripts and speeches.
+
+## Product Preview
+
+![High-fidelity event-script workspace](docs/images/manuscript-workspace.png)
+
+*High-fidelity design preview. The event-script workspace uses a fictional case.*
+
+| Ordinary news intake | Manuscript review |
+| --- | --- |
+| [![FastAPI form with two uploaded materials](docs/images/news-intake.png)](docs/images/news-intake.png) | [![Version comparison, honorific annotations, and source popover](docs/images/manuscript-review.png)](docs/images/manuscript-review.png) |
+| *Running FastAPI workspace with a filled assignment and two uploaded materials.* | *Design preview with version differences, honorific annotations, and a source popover.* |
+
+## Institutional Writing Know-how
+
+| Editorial judgment | How GovWriter applies it |
+| --- | --- |
+| Institutional stance and register | Match the voice to the commissioning institution, the speaker’s role, the audience, and the occasion. Keep ceremonial language and follow-up intentions within the speaker’s authority. |
+| Protocol and titles | Use verified attendance, institutional rank, and agenda order. Keep names, titles, and forms of address consistent with each person’s role. |
+| Plans and actual results | Distinguish a scheduled appearance from confirmed attendance and a prepared speech from remarks actually delivered. Use the event record for claims about what happened. |
+| Banking judgment | Show what the institution did, such as mapping an enterprise’s order cash flow. Keep a consultation, credit approval, contract signature, and disbursement distinct. The examples use fictional Shanghai Tech Bank materials. |
+| Different document types | Ordinary news explains the event and the institution’s concrete service. Event scripts guide what happens on stage. Speeches match the speaker’s mandate, audience, and time at the lectern. |
+| Evidence-backed corrections | Check the exact source passage, narrow unsupported claims, and ask only about gaps that affect the assignment. Keep the saved draft and apply supported edits at the specific location. |
+
+Read the [45-rule writing ruler](rules/RULER.zh-CN.md) and the actual [writing guide](rules/ordinary-news/writing_guide.json), [ordinary-news rules](rules/ordinary-news/product_rule_govwriter_news.json), and [delivery rules](rules/ordinary-news/delivery_gate.json).
+
+## System Architecture
+
+```mermaid
+flowchart LR
+    A[FastAPI intake] --> P[Prepare]
+    P -->|Necessary fact missing| Q[Clarification]
+    Q -. Supplement starts a linked run .-> A
+    P -->|Evidence accepted| S[Select]
+    S --> W[Write]
+    W --> D[Deliver]
+    D --> V[Saved version]
+    V --> B[Page, plain text, DOCX]
+```
+
+| LangGraph node | Responsibility |
+| --- | --- |
+| Prepare | Read the form and parsed attachments, retrieve scoped knowledge, and validate quotations. Ask a specific question when a necessary fact is missing. |
+| Select | Freeze the selected passages and source references in an evidence manifest. |
+| Write | Assemble the request from the approved rules and the frozen evidence, then save the complete draft. |
+| Deliver | Apply uniquely located, evidence-backed corrections and atomically persist the response and immutable version. The page, plain-text copy, and DOCX use that version. |
+
+The [workflow](app/workflows/news.py) records stage results in [business SQLite](app/core/store.py) and resumes from a separate SQLite checkpointer. [Evidence handling](app/workflows/news_evidence.py) and saved [provider responses](app/core/provider.py) support recovery within the same run.
+
+## Quick Start
+
+### FastAPI workspace
 
 Run from the repository root with Python 3.12 on macOS or Linux.
 
@@ -22,46 +79,11 @@ mkdir "$demo/data"
 "$demo/venv/bin/python" -B -m app --data "$demo/data" serve
 ```
 
-Open [the local workspace](http://127.0.0.1:8765) and enter the token from `"$demo/data/local.token"`. The fresh workspace starts with an empty history. Live drafting requires a released rule and knowledge pack and a separately approved provider contract. The inherited trial admission window ends at 23:59 on December 31, 2026, Shanghai time.
+Open the loopback workspace at `localhost:8765` and enter the token from `"$demo/data/local.token"`. A fresh workspace starts with an empty history. Try the [fictional agenda and event record](tests/fixtures/order-workshop/) to exercise material intake. Live drafting requires a released rule and knowledge pack and a separately approved provider contract. The current trial accepts new live runs until 23:59 on December 31, 2026, Shanghai time.
 
-The 34 regressions create a separate data root and two tiny synthetic knowledge releases. They use deterministic transports and cover the normal HTTP entry point, evidence precedence, clarification and resubmission, restart recovery, and delivery of the same version as page text, plain text, and editable DOCX. To follow one complete controlled run, select `test_legacy_answer_read_only_and_synthetic_source_projection`.
+### Standalone design preview
 
-## Workflow
-
-```mermaid
-flowchart LR
-    A[FastAPI intake] --> P[Prepare]
-    P -->|Necessary fact missing| Q[Clarification]
-    Q -. Supplement and linked run .-> A
-    P -->|Evidence accepted| S[Select]
-    S --> W[Write]
-    W --> D[Deliver]
-    D --> V[Saved version]
-    V --> B[Page, plain text, DOCX]
-```
-
-| Node | Responsibility |
-| --- | --- |
-| Prepare | Parse form and attachment evidence, retrieve scoped knowledge, validate quotations, and distinguish plans from events on record. Ask a specific question when a necessary fact is missing. |
-| Select | Freeze the approved passages and their references into an evidence manifest. Restore an omitted enrolled passage under the existing bounded recovery rule. |
-| Write | Assemble the actual message from the effective evidence manifest and approved writing rules. Save the complete author draft before delivery. |
-| Deliver | Apply uniquely located, evidence-backed corrections and atomically persist the final response and immutable version. |
-
-The [LangGraph workflow](app/workflows/news.py) persists stage results in business SQLite and uses a separate SQLite checkpointer for resumption. [Source evidence](app/workflows/news_evidence.py) and saved provider responses support recovery on the same run. The [FastAPI workspace](app/app.py) serves every delivery format from the same saved version.
-
-## Writing methods
-
-- Ordinary news uses third-person reporting from the commissioning institution’s perspective. It connects the event to concrete services, preserves appropriate leadership order and titles, and keeps planned, approved, signed, and disbursed activities distinct.
-- The guide and product rule use separate Prepare and Writer projections. They preserve editorial decisions on disclosure, use of examples, length, source-backed claims, and when to ask for clarification.
-- The Chinese [writing ruler](rules/RULER.zh-CN.md) retains 45 rules covering ordinary news, event hosting, speeches, and cross-format review. The [ordinary-news rule assets](rules/ordinary-news/) supply the runnable news profile. Shanghai Tech Bank is the fictional institution used throughout the examples.
-
-## Knowledge
-
-SimBank KB and Politics Policy KB are separate filesystem packages. Configure their absolute `FINAL` roots and reviewed manifest digests in the workspace data directory. A released pack pins immutable releases, and admission pins a pack to the run. Shared and department scopes are checked before retrieval. The [knowledge adapter contract](docs/knowledge.md) documents the file layout and configuration.
-
-## UI preview
-
-The [standalone high-fidelity preview](ui-preview/) demonstrates the event-host manuscript panel with a fictional case. It includes version comparisons, honorific annotations, selection-based references, and plain-text copy. Edits stay in browser memory. Run it independently of the FastAPI workspace.
+Requires Node.js 24 and pnpm 10. The preview runs independently on `localhost:3000` with example data and keeps edits in browser memory.
 
 ```sh
 cd ui-preview
@@ -70,14 +92,11 @@ NEXT_TELEMETRY_DISABLED=1 pnpm build
 NEXT_TELEMETRY_DISABLED=1 pnpm start
 ```
 
-Open [the local preview](http://127.0.0.1:3000). It uses Node.js 24 and pnpm 10.
+## Security & Knowledge Integration
 
-## Implementation status
+- The local FastAPI workspace authenticates with a local token and checks record ownership and scope before access. The [mTLS identity adapter](examples/mtls/README.md) is a standalone reference for deployments behind a trusted ingress.
+- SimBank KB and Politics Policy KB are separate filesystem packages. Point the adapter to each authorized `FINAL` root and its reviewed manifest digest. A run pins the released pack, and retrieval checks the caller’s shared and department scopes. The repository includes the [filesystem and configuration contract](docs/knowledge.md) and minimal synthetic material for tests.
 
-| Area | Scope |
-| --- | --- |
-| Working implementation | Ordinary-news graph, local material intake, scoped retrieval, durable state and recovery, and same-version delivery. The local workspace uses token authentication with certificate-scoped records. |
-| Controlled demonstration | The automated suite verifies the delivery path with simulated responses. The latest prewriting trial with a live model stopped at answer acceptance and produced no manuscript. |
-| Design preview | The event-host panel demonstrates editorial interactions using local mock data. |
-| Standalone reference | The [mTLS identity adapter](examples/mtls/) resolves a verified client certificate to an identity for a service behind a trusted ingress. |
-| Roadmap | Validate ordinary-news drafting in a reviewed live run. The writing ruler covers host scripts and speeches alongside ordinary news. The runnable graph covers ordinary news. |
+## Project Status
+
+The ordinary-news graph, local material intake, scoped retrieval, persistence, recovery, and same-version delivery are implemented. The 34 controlled regressions cover these mechanisms with deterministic responses. Real-model drafting remains in development. The event-script workspace is an independent high-fidelity design preview.

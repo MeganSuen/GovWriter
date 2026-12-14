@@ -169,6 +169,14 @@ def make_app(root: Path, provider_factory=lambda: None):
     def css():
         return FileResponse(STATIC / "app.css", media_type="text/css")
 
+    @app.get("/govwriter-wordmark.png")
+    def wordmark():
+        return FileResponse(STATIC / "govwriter-wordmark.png", media_type="image/png")
+
+    @app.get("/govwriter-icon.png")
+    def icon():
+        return FileResponse(STATIC / "govwriter-icon.png", media_type="image/png")
+
     @app.post("/api/sign-in")
     def sign_in(token: str = Form()):
         actor = store.authenticate(token)

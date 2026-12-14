@@ -3,10 +3,10 @@
 .control:not(:disabled):active { background: rgba(43,106,175,.07); color: #13365e; }
 .iconButton { width: 28px; height: 28px; border-radius: 4px; flex-shrink: 0; color: #6b737e; }
 .iconButton:hover { background: rgba(255,255,255,.65); color: #2b6aaf; }
-.agentLabel { display: flex; align-items: baseline; gap: 10px; margin: 0 0 8px 1px; font-size: 12px; line-height: 20px; font-weight: 400; color: #6b737e; }
+.agentLabel { display: flex; align-items: center; gap: 10px; height: 44px; margin: 0 0 0 1px; transform: translateY(-12px); font-size: 12px; line-height: 20px; font-weight: 400; color: #6b737e; }
 .draft { position: relative; background: #fff; border: 1px solid #e7ebf0; border-radius: 10px; padding: 22px 44px 36px; box-shadow: none; }
 .draft[data-version-located="true"] { border-color: rgba(43,106,175,.48); box-shadow: 0 0 0 3px rgba(43,106,175,.08); }
-.draftPanelMessage .agentLabel { margin-bottom: 24px; }
+.draftPanelMessage .agentLabel img { display: block; width: auto; height: 40px; }
 .draft[data-draft-panel] { padding: 0; overflow: visible; }
 .draftPanelHeader { position: relative; min-height: 60px; box-sizing: border-box; border-bottom: 1px solid #e7ebf0; }
 .draftRibbon { position: absolute; z-index: 4; top: -9px; left: -9px; width: 205px; height: 42px; box-sizing: border-box; display: flex; align-items: center; gap: 9px; padding: 0 14px 0 25px; border-radius: 7px 0 0 3px; background: linear-gradient(180deg,rgba(255,255,255,.12),transparent 44%),linear-gradient(105deg,#5b94c7,#397bb8 50%,#2c659d); color: #fff; box-shadow: 0 6px 14px rgba(44,101,157,.15),inset 0 1px 0 rgba(255,255,255,.2); pointer-events: none; }
