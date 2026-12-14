@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>稿主任 · 普通通讯</title>
+<link rel="stylesheet" href="/app.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header><strong>稿主任</strong><span>普通通讯</span></header>
+<main>
+<form id="login">
+<label>本地试用凭证<input name="token" type="password" required></label>
+<button>进入工作区</button>
+</form>
+<div id="workspace" hidden>
+<section>
+<h1>准备通讯稿</h1>
+<form id="commission">
+<div class="fields">
+<label>活动名称<input name="event" required></label>
+<label>活动性质<select name="nature" required><option value="">请选择</option><option>开放</option><option>闭门</option></select></label>
+<label>正文字数或区间<input name="target" placeholder="例如 550 或 450–550"></label>
+<label>口吻活泼度<select name="style"><option>一般</option><option>活泼</option><option>严肃</option></select></label>
+<label>是否党建<select name="party"><option>否</option><option>是</option></select></label>
+<label>专业度<select name="technical"><option>专业</option><option>普世</option></select></label>
+<label>内容风格<select name="focus"><option>务虚并有观点</option><option>务实</option><option>务虚</option></select></label>
+</div>
+<label>用稿要求及直接提供的材料<textarea name="details" rows="5"></textarea></label>
+</form>
+<form class="upload" id="initial-upload">
+<label>上传原件<input name="file" type="file" accept=".txt,.md,.docx" required></label>
+<label>材料用途<select name="purpose"></select></label><button>上传</button>
+</form>
+<ul id="attachments"></ul>
+<button form="commission">确认并生成</button>
+</section>
+<section>
+<h2>任务与稿件</h2>
+<label>打开已有任务<select id="runs"><option value="">选择任务</option></select></label>
+<p id="status" role="status"></p>
+<div id="controls" hidden><button id="retry">继续任务</button> <button id="cancel">取消本次生成</button></div>
+<section id="questions" hidden>
+<h3>请补充</h3><ol id="question-list"></ol>
+<form id="supplement">
+<label>回答<textarea name="answer" rows="4"></textarea></label>
+<label>调整正文字数或区间（需要时填写）<input name="target"></label>
+<label><input type="checkbox" name="clear_target"> 清空原正文字数并按范文或空值处理</label>
+</form>
+<form class="upload" id="supplement-upload">
+<label>补充原件<input name="file" type="file" accept=".txt,.md,.docx" required></label>
+<label>材料用途<select name="purpose"></select></label><button>上传</button>
+</form>
+<ul id="supplement-attachments"></ul>
+<button form="supplement">提交补充并继续</button>
+</section>
+<article id="article" hidden><p id="version"></p><h2 id="title"></h2><div id="body"></div>
+<button id="copy">复制全文</button> <a id="word">下载 Word</a>
+</article>
+</section>
+</div>
+<p id="feedback" role="status"></p>
+</main>
+</body>
+</html>

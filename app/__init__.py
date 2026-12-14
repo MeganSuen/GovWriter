@@ -1,0 +1,1 @@
+"""Isolated GovWriter news workspace."""

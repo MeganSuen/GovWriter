@@ -1,0 +1,20 @@
+:root { color-scheme: light; font: 16px/1.55 system-ui, sans-serif; color: #1e302d; background: #f5f6f2 }
+body { margin: 0 }
+header { display: flex; gap: 1.2rem; align-items: baseline; background: #193e35; color: white; padding: 1rem max(1rem, calc((100vw - 1200px)/2)) }
+header strong { font-size: 1.35rem }
+main { max-width: 1200px; margin: 1.4rem auto; padding: 0 1rem }
+#workspace { display: grid; gap: 1rem; grid-template-columns: minmax(300px, .8fr) minmax(330px, 1.2fr) }
+[hidden] { display: none !important }
+section, #login { padding: 1.15rem; background: #fff; border: 1px solid #dde3dc; border-radius: .5rem }
+h1, h2, h3 { margin: 0 0 .7rem }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem }
+label { display: block; font-weight: 540; margin: .45rem 0 }
+input, textarea, select { display: block; width: 100%; max-width: 100%; box-sizing: border-box; font: inherit; border: 1px solid #879c93; padding: .4rem; border-radius: .25rem; background: white; color: inherit }
+button, article a { display: inline-block; font: inherit; padding: .36rem .7rem; color: white; background: #245241; border: 1px solid #245241; border-radius: .25rem; cursor: pointer }
+button:disabled { opacity: .55 }
+.upload { display: grid; gap: .5rem; grid-template-columns: minmax(0, 1fr) 7rem auto; align-items: end }
+.upload button { margin: .45rem 0 }
+article { border-top: 1px solid #dde3dc; padding-top: .75rem }
+article p { white-space: pre-wrap; overflow-wrap: anywhere }
+#version { color: #566c62; font-size: .85rem }
+@media (max-width: 760px) { #workspace { grid-template-columns: 1fr } }
