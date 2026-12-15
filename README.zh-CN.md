@@ -1,8 +1,23 @@
-# GovWriter（稿主任）
+<p align="center">
+  <img src="docs/images/brand/govwriter-wordmark.en.png" width="34%" alt="GovWriter English wordmark">
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="app/static/govwriter-wordmark.png" width="22%" alt="稿主任中文标识">
+</p>
 
-[English](README.md) · **简体中文**
+<p align="center">
+  <img src="docs/images/badges/python.svg" alt="Python 3.12">
+  <img src="docs/images/badges/langgraph.svg" alt="LangGraph · Agent">
+  <img src="docs/images/badges/fastapi.svg" alt="FastAPI · Backend">
+  <img src="docs/images/badges/nextjs.svg" alt="Next.js · Frontend">
+  <img src="docs/images/badges/sqlite.svg" alt="SQLite · Storage">
+  <br>
+  <img src="docs/images/badges/institutional-writing.zh-CN.svg" alt="体制内写作">
+  <img src="docs/images/badges/domain-rules.zh-CN.svg" alt="45 条写作规则">
+</p>
 
-<img src="app/static/govwriter-wordmark.png" width="190" alt="稿主任中文标识">
+<p align="center">
+  <a href="README.md" lang="en">English</a> · <strong>简体中文</strong>
+</p>
 
 ## 产品概述
 
@@ -15,7 +30,15 @@
 - 明确各环节的输入、判断、依据和交接。
 - 工作流、知识治理与审计证据各自独立、可追溯。
 
-[文稿工作台](#身份核验与正式文稿工作台) · [礼宾称谓](#礼宾称谓与身份核验) · [有据修订](#逐版核稿与有据修订) · [领域知识](#机构职务体系与领域知识) · [LangGraph 架构](#agent-工作流与工程架构) · [快速开始](#快速开始)
+[工作流总览](#工作流总览) · [文稿工作台](#身份核验与正式文稿工作台) · [礼宾称谓](#礼宾称谓与身份核验) · [有据修订](#逐版核稿与有据修订) · [领域知识](#机构职务体系与领域知识) · [LangGraph 架构](#agent-工作流与工程架构) · [快速开始](#快速开始)
+
+## 工作流总览
+
+<p align="center">
+  <img src="docs/images/workflow-architecture.zh-CN.png" width="1000" alt="稿主任产品架构，含四个 LangGraph 节点、澄清续办分支与工程保障">
+</p>
+
+*图为产品架构全景，当前实现见下方各模块说明。*
 
 ## 身份核验与正式文稿工作台
 
@@ -154,12 +177,6 @@ PPT 准备卡以配套讲话稿定稿为主要依据，并设置模板、页数�
 - **权威表述与出处**　公开政策核验、文件和事件时间线、权威表述摘引及适用语境。
 
 ## Agent 工作流与工程架构
-
-<p align="center">
-  <img src="docs/images/workflow-architecture.zh-CN.png" width="1000" alt="稿主任产品架构，含四个 LangGraph 节点、澄清续办分支与工程保障">
-</p>
-
-*图为产品架构全景，当前实现见下方各模块说明。*
 
 三个模块沉淀同一体制内写作产品的不同能力，可分别运行。
 

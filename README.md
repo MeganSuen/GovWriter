@@ -1,8 +1,23 @@
-# GovWriter
+<p align="center">
+  <img src="docs/images/brand/govwriter-wordmark.en.png" width="34%" alt="GovWriter English wordmark">
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="app/static/govwriter-wordmark.png" width="22%" alt="GovWriter Chinese wordmark">
+</p>
 
-**English** · [简体中文](README.zh-CN.md)
+<p align="center">
+  <img src="docs/images/badges/python.svg" alt="Python 3.12">
+  <img src="docs/images/badges/langgraph.svg" alt="LangGraph · Agent">
+  <img src="docs/images/badges/fastapi.svg" alt="FastAPI · Backend">
+  <img src="docs/images/badges/nextjs.svg" alt="Next.js · Frontend">
+  <img src="docs/images/badges/sqlite.svg" alt="SQLite · Storage">
+  <br>
+  <img src="docs/images/badges/institutional-writing.en.svg" alt="Institutional Writing">
+  <img src="docs/images/badges/domain-rules.en.svg" alt="45 Domain Rules">
+</p>
 
-<img src="app/static/govwriter-wordmark.png" width="190" alt="GovWriter wordmark">
+<p align="center">
+  <strong>English</strong> · <a href="README.zh-CN.md" lang="zh-CN">简体中文</a>
+</p>
 
 ## Overview
 
@@ -17,7 +32,15 @@ GovWriter serves Party and government bodies, public institutions, and state-own
 - Give each stage defined inputs, decisions, evidence, and handoffs.
 - Keep workflow execution, knowledge governance, and audit evidence separate and traceable.
 
-[Workspace](#verified-access--writing-workspace) · [Protocol and identity](#protocol-and-identity-checks) · [Evidence-grounded revision](#versioned-review--evidence-grounded-revision) · [Domain knowledge](#institutional-role-registry--domain-knowledge) · [LangGraph architecture](#agent-workflow--architecture) · [Quick start](#quick-start)
+[Workflow at a glance](#workflow-at-a-glance) · [Workspace](#verified-access--writing-workspace) · [Protocol and identity](#protocol-and-identity-checks) · [Evidence-grounded revision](#versioned-review--evidence-grounded-revision) · [Domain knowledge](#institutional-role-registry--domain-knowledge) · [LangGraph architecture](#agent-workflow--architecture) · [Quick start](#quick-start)
+
+## Workflow at a Glance
+
+<p align="center">
+  <img src="docs/images/workflow-architecture.en.png" width="1000" alt="GovWriter product architecture, including four LangGraph nodes, clarification and resumption, and engineering safeguards">
+</p>
+
+*The diagram shows the overall product design. The modules below describe the current implementation.*
 
 ## Verified Access & Writing Workspace
 
@@ -156,12 +179,6 @@ The two knowledge bases are maintained independently. GovWriter retrieves materi
 - **Authoritative wording and attribution** — Verification of public policies, document and event timelines, authoritative excerpts, and the context in which to use them.
 
 ## Agent Workflow & Architecture
-
-<p align="center">
-  <img src="docs/images/workflow-architecture.en.png" width="1000" alt="GovWriter product architecture, including four LangGraph nodes, clarification and resumption, and engineering safeguards">
-</p>
-
-*The diagram shows the overall product design. The modules below describe the current implementation.*
 
 The three modules capture different parts of the same institutional writing product. Each can be run independently.
 
