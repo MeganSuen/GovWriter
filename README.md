@@ -10,6 +10,13 @@ A LangGraph-powered writing agent for China's public-sector institutions — 体
 
 GovWriter serves Party and government bodies, public institutions, and state-owned enterprises. Its agent workflow applies institutional writing know-how to match wording to the speaker’s authority, verify protocol and forms of address, exercise professional judgment about business claims, and tie material assertions to their evidence.
 
+**Design principles**
+
+- Prioritize complete manuscript delivery and keep tasks resumable.
+- Ask for essential clarification early to avoid unnecessary interruptions.
+- Give each stage defined inputs, decisions, evidence, and handoffs.
+- Keep workflow execution, knowledge governance, and audit evidence separate and traceable.
+
 [Workspace](#verified-access--writing-workspace) · [Protocol and identity](#protocol-and-identity-checks) · [Evidence-grounded revision](#versioned-review--evidence-grounded-revision) · [Domain knowledge](#institutional-role-registry--domain-knowledge) · [LangGraph architecture](#agent-workflow--architecture) · [Quick start](#quick-start)
 
 ## Verified Access & Writing Workspace
@@ -150,16 +157,11 @@ The two knowledge bases are maintained independently. GovWriter retrieves materi
 
 ## Agent Workflow & Architecture
 
-```mermaid
-flowchart LR
-    I["Preparation brief, attachments, and scoped knowledge"] --> P["Prepare · Verify facts"]
-    P -->|Necessary fact missing| Q["Clarify and resume"]
-    Q -. Supplement .-> I
-    P --> S["Select · Freeze the evidence manifest"]
-    S --> W["Write · Persist the draft and model response"]
-    W --> D["Deliver · Save an immutable version"]
-    D --> V["View, copy clean text, or export DOCX"]
-```
+<p align="center">
+  <img src="docs/images/workflow-architecture.en.png" width="1000" alt="GovWriter product architecture, including four LangGraph nodes, clarification and resumption, and engineering safeguards">
+</p>
+
+*The diagram shows the overall product design. The modules below describe the current implementation.*
 
 The three modules capture different parts of the same institutional writing product. Each can be run independently.
 
