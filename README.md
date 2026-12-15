@@ -10,6 +10,7 @@
   <img src="docs/images/badges/fastapi.svg" alt="FastAPI · Backend">
   <img src="docs/images/badges/nextjs.svg" alt="Next.js · Frontend">
   <img src="docs/images/badges/sqlite.svg" alt="SQLite · Storage">
+  <a href="LICENSE"><img src="docs/images/badges/apache-2.0.svg" alt="License: Apache-2.0"></a>
   <br>
   <img src="docs/images/badges/institutional-writing.en.svg" alt="Institutional Writing">
   <img src="docs/images/badges/domain-rules.en.svg" alt="45 Domain Rules">

@@ -10,6 +10,7 @@
   <img src="docs/images/badges/fastapi.svg" alt="FastAPI · Backend">
   <img src="docs/images/badges/nextjs.svg" alt="Next.js · Frontend">
   <img src="docs/images/badges/sqlite.svg" alt="SQLite · Storage">
+  <a href="LICENSE"><img src="docs/images/badges/apache-2.0.svg" alt="Apache-2.0 许可证"></a>
   <br>
   <img src="docs/images/badges/institutional-writing.zh-CN.svg" alt="体制内写作">
   <img src="docs/images/badges/domain-rules.zh-CN.svg" alt="45 条写作规则">
